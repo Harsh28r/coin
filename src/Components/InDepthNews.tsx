@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Container, Row, Col, Card, Button, Badge, Alert } from 'react-bootstrap';
 import { ChevronRight, BookOpen } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -108,12 +107,6 @@ const InDepthNews: React.FC = () => {
 
 	return (
 		<section style={{ maxWidth: 1280, margin: '0 auto', padding: '2rem 20px' }}>
-			<Helmet>
-				<title>Beyond the Headlines | CoinsClarity</title>
-				<meta name="description" content="In-depth reads with full on-platform content and clean reading experience." />
-				<link rel="canonical" href={`${window.location.origin}/beyond-the-headlines`} />
-			</Helmet>
-
 			<div className="cc-section-header">
 				<h2>Beyond the Headlines</h2>
 				<a href="/beyond-the-headlines" className="cc-view-all" onClick={(e) => { e.preventDefault(); navigate('/beyond-the-headlines'); }}>

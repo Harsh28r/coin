@@ -124,21 +124,21 @@ const CryptoTools: React.FC = () => {
       <Helmet>
         <title>Free Crypto Trading Tools & Calculators | CoinsClarity</title>
         <meta name="description" content="Professional crypto trading tools: arbitrage scanner, funding rates, whale tracker, RSI scanner, liquidation heatmap, staking APY comparison, profit calculator, DCA calculator. 100% free, no signup." />
-        <link rel="canonical" href={`${window.location.origin}/tools`} />
+        <link rel="canonical" href="https://www.coinsclarity.com/tools" />
         
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Free Crypto Trading Tools & Calculators | CoinsClarity" />
         <meta property="og:description" content="10+ professional crypto trading tools: RSI scanner, funding rates, arbitrage checker, liquidation heatmap, staking APY comparison. 100% free." />
-        <meta property="og:url" content={`${window.location.origin}/tools`} />
-        <meta property="og:image" content={`${window.location.origin}/image.png`} />
+        <meta property="og:url" content="https://www.coinsclarity.com/tools" />
+        <meta property="og:image" content="https://www.coinsclarity.com/image.png" />
         <meta property="og:site_name" content="CoinsClarity" />
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Free Crypto Trading Tools | CoinsClarity" />
         <meta name="twitter:description" content="Professional crypto calculators & trading tools. RSI scanner, funding rates, arbitrage, staking APY. Free forever." />
-        <meta name="twitter:image" content={`${window.location.origin}/image.png`} />
+        <meta name="twitter:image" content="https://www.coinsclarity.com/image.png" />
         
         {/* Additional SEO */}
         <meta name="keywords" content="crypto calculator, bitcoin profit calculator, DCA calculator, crypto arbitrage, funding rates, RSI scanner, liquidation calculator, staking APY, gas tracker, crypto tools free" />

@@ -9,7 +9,7 @@ import { useNewsTranslation } from '../hooks/useNewsTranslation';
 import { Helmet } from 'react-helmet-async';
 import { buildRssBackendBases } from '../utils/rssBackendBases';
 
-const Listings: React.FC = () => {
+const Listings: React.FC<{ embed?: boolean }> = ({ embed = false }) => {
   const navigate = useNavigate();
   const [items, setItems] = useState<ListingItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -126,27 +126,20 @@ const Listings: React.FC = () => {
 
   return (
     <Container className="mt-4">
+      {!embed && (
       <Helmet>
-        <title>CoinsClarity | Crypto News</title>
-        <meta name="description" content="Discover the latest crypto news, exchange listings, new token pairs, markets, and trading venues updated daily. Track coins across Binance, Coinbase, and more." />
-        <link rel="canonical" href={`${window.location.origin}/listings`} />
+        <title>Latest Crypto Exchange Listings & New Token Pairs | CoinsClarity</title>
+        <meta name="description" content="Discover the newest crypto exchange listings and market pairs. Track crypto listings as they go live and never miss a new token opportunity." />
+        <link rel="canonical" href="https://www.coinsclarity.com/listings" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="CoinsClarity | Crypto News" />
-        <meta property="og:description" content="Discover the latest crypto news, exchange listings, new token pairs, markets, and trading venues updated daily." />
-        <meta property="og:url" content={`${window.location.origin}/listings`} />
+        <meta property="og:title" content="Latest Crypto Exchange Listings & New Token Pairs | CoinsClarity" />
+        <meta property="og:description" content="Discover the newest crypto exchange listings and market pairs. Track crypto listings as they go live." />
+        <meta property="og:url" content="https://www.coinsclarity.com/listings" />
         <meta name="twitter:card" content="summary_large_image" />
-        {/* Hreflang alternates */}
-        <link rel="alternate" hrefLang="x-default" href={`${window.location.origin}/listings`} />
-        <link rel="alternate" hrefLang="en" href={`${window.location.origin}/listings`} />
-        <link rel="alternate" hrefLang="es" href={`${window.location.origin}/listings`} />
-        <link rel="alternate" hrefLang="fr" href={`${window.location.origin}/listings`} />
-        <link rel="alternate" hrefLang="de" href={`${window.location.origin}/listings`} />
-        <link rel="alternate" hrefLang="hi" href={`${window.location.origin}/listings`} />
-        <link rel="alternate" hrefLang="zh" href={`${window.location.origin}/listings`} />
-        <link rel="alternate" hrefLang="ja" href={`${window.location.origin}/listings`} />
-        <link rel="alternate" hrefLang="ko" href={`${window.location.origin}/listings`} />
-        <link rel="alternate" hrefLang="ar" href={`${window.location.origin}/listings`} />
+        <link rel="alternate" hrefLang="x-default" href="https://www.coinsclarity.com/listings" />
+        <link rel="alternate" hrefLang="en" href="https://www.coinsclarity.com/listings" />
       </Helmet>
+      )}
       <h1 className="mb-4 text-center" style={{ 
         fontSize: '2.5rem', 
         fontWeight: 'bold', 

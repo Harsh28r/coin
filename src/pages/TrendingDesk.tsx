@@ -56,7 +56,7 @@ const TrendingDeskArchive: React.FC = () => {
           content="Automated crypto blog columns on CoinGecko trending coins — AI-written market reads posted to the blog."
         />
         <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={`${window.location.origin}/trending-desk`} />
+        <link rel="canonical" href="https://www.coinsclarity.com/trending-desk" />
       </Helmet>
       <CoinsNavbar />
       <main className="dd-main">

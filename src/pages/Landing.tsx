@@ -60,22 +60,22 @@ const LandingPage: React.FC = () => {
       style={{ width: '100%', maxWidth: 'none', margin: 0, background: '#0b1220', minHeight: '100vh' }}
     >
       <div className="content-wrapper" style={{ width: '100%', maxWidth: 'none', margin: 0, background: '#0b1220' }}>
-        <Helmet>
-          <title>CoinsClarity - Crypto News, Listings, Markets</title>
-          <meta name="description" content="Real-time crypto news with full articles, new listings, and market insights. Read everything on-platform in your language." />
+        <Helmet prioritizeSeoTags>
+          <title>Crypto News, Prices & Market Insights | CoinsClarity</title>
+          <meta name="description" content="Stay updated with real-time crypto news, crypto market trends, and curated cryptocurrency insights. Explore in-depth crypto analysis and learn about cryptocurrencies on CoinsClarity." />
           <meta name="218eb9409bbc8f9e005400f6e6a7ed5ddfc4b5ac" content="218eb9409bbc8f9e005400f6e6a7ed5ddfc4b5ac" />
           <meta name="keywords" content="crypto news, bitcoin news, ethereum news, coin listings, market analysis, arbitrage, ai crypto news" />
-          <link rel="canonical" href={`${window.location.origin}/`} />
+          <link rel="canonical" href="https://www.coinsclarity.com/" />
           <meta property="og:type" content="website" />
-          <meta property="og:title" content="CoinsClarity — Crypto News, Listings, Markets" />
-          <meta property="og:description" content="Real-time crypto news with full articles, new listings, and market insights." />
-          <meta property="og:url" content={`${window.location.origin}/`} />
-          <meta property="og:image" content={`${window.location.origin}/image.png`} />
+          <meta property="og:title" content="Crypto News, Prices & Market Insights | CoinsClarity" />
+          <meta property="og:description" content="Stay updated with real-time crypto news, crypto market trends, and curated cryptocurrency insights." />
+          <meta property="og:url" content="https://www.coinsclarity.com/" />
+          <meta property="og:image" content="https://www.coinsclarity.com/image.png" />
           <meta property="og:site_name" content="CoinsClarity" />
           <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content="CoinsClarity — Crypto News, Listings, Markets" />
-          <meta name="twitter:description" content="Real-time crypto news with full articles, new listings, and market insights." />
-          <meta name="twitter:image" content={`${window.location.origin}/image.png`} />
+          <meta name="twitter:title" content="Crypto News, Prices & Market Insights | CoinsClarity" />
+          <meta name="twitter:description" content="Stay updated with real-time crypto news, crypto market trends, and curated cryptocurrency insights." />
+          <meta name="twitter:image" content="https://www.coinsclarity.com/image.png" />
         </Helmet>
 
         {/* 1) Global pulse — Cryptocurrencies / Cap / Dom / F&G / Season / RSI */}
@@ -112,7 +112,7 @@ const LandingPage: React.FC = () => {
         {/* 9) Markets / listings */}
         <MarketPriceAndNews />
         <TrendingCoins />
-        <NewsListing />
+        <NewsListing embed />
 
         {/* 10) Live desk + SEO utility strips */}
         <LandingLiveStrip />

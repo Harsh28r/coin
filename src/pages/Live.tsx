@@ -70,7 +70,7 @@ const LiveHub: React.FC = () => {
           name="description"
           content="Live crypto coverage: CoinsClarity desk threads plus a merged wire from Bitcoin News, Blockchain News, CryptoNews, Decrypt and more — same pattern as CoinsCapture news-feeds live mode."
         />
-        <link rel="canonical" href={`${window.location.origin}/live`} />
+        <link rel="canonical" href="https://www.coinsclarity.com/live" />
         <meta name="robots" content="index, follow" />
       </Helmet>
       <CoinsNavbar />

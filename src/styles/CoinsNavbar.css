@@ -118,7 +118,9 @@ body.landing-cc-active .cc-navbar__wordmark {
   border-radius: 8px;
   box-shadow: 0 12px 32px rgba(10, 10, 10, 0.12);
   padding: 6px;
-  min-width: 220px;
+  min-width: 240px;
+  max-height: min(70vh, 480px);
+  overflow-y: auto;
   margin-top: 4px;
   font-family: var(--font-body);
   z-index: 1040;

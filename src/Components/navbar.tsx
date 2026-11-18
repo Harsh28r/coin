@@ -8,6 +8,9 @@ import _ from 'lodash';
 import '../styles/CoinsNavbar.css';
 import { coingeckoV3Url } from '../utils/coingeckoUrl';
 import { buildRssBackendBasesFromEnv, joinBackendPath } from '../utils/rssBackendBases';
+import JsonLd from './JsonLd';
+import { SITE_URL } from '../utils/jsonLd';
+import { SITE_NAV, isNavGroup, rankableNavLinks } from '../config/siteNav';
 
 interface SearchSuggestion {
   type: 'coins' | 'exchanges';
@@ -149,43 +152,65 @@ const CoinsNavbar: React.FC = () => {
           </Navbar.Toggle>
 
           <Navbar.Collapse id="basic-navbar-nav" className="cc-navbar__collapse">
-            <Nav className="cc-navbar__menu">
-              <NavDropdown title="News" id="news-dropdown">
-                <NavDropdown.Item as={NavLink} to="/exclusive-news" onClick={handleNavItemClick}>Exclusive News</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/All-Trending-news" onClick={handleNavItemClick}>Trending</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/press-news" onClick={handleNavItemClick}>Press Releases</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/ai-news" onClick={handleNavItemClick}>AI News</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/ai-papers" onClick={handleNavItemClick}>AI Research Papers</NavDropdown.Item>
-                <NavDropdown.Divider />
-                <NavDropdown.Item as={NavLink} to="/beyond-the-headlines" onClick={handleNavItemClick}>Beyond the Headlines</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/predictions" onClick={handleNavItemClick}>Price Predictions</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/live" onClick={handleNavItemClick}>LIVE Coverage</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/partners/coinpedia" onClick={handleNavItemClick}>Partner: Coinpedia</NavDropdown.Item>
-                <NavDropdown.Divider />
-                <NavDropdown.Item as="a" href="https://daily.coinsclarity.com" target="_blank" rel="noreferrer" onClick={handleNavItemClick} style={{ color: 'var(--accent)', fontWeight: 700 }}>
-                  Daily — India News
-                </NavDropdown.Item>
-              </NavDropdown>
-              <Nav.Link as={NavLink} to="/listings" onClick={handleNavItemClick}>Listings</Nav.Link>
-              <Nav.Link as={NavLink} to="/learn" onClick={handleNavItemClick}>Learn</Nav.Link>
-              <NavDropdown title="Tools" id="tools-dropdown">
-                <NavDropdown.Item as={NavLink} to="/tools" onClick={handleNavItemClick}>All Tools</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/tools/p2p" onClick={handleNavItemClick}>USDT INR P2P</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/tools/funding" onClick={handleNavItemClick}>Funding Rates</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/tools/gas" onClick={handleNavItemClick}>Gas Tracker</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/alerts" onClick={handleNavItemClick}>Price Alerts</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/portfolio" onClick={handleNavItemClick}>Portfolio</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/predictions" onClick={handleNavItemClick}>Price Predictions</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/arbitrage-scanner" onClick={handleNavItemClick}>Arbitrage Scanner</NavDropdown.Item>
-                <NavDropdown.Item as={NavLink} to="/watchlist" onClick={handleNavItemClick}>Watchlist</NavDropdown.Item>
-              </NavDropdown>
-              <Nav.Link as={NavLink} to="/blog" onClick={handleNavItemClick}>Blog</Nav.Link>
-              <Nav.Link as={NavLink} to="/daily-digest" onClick={handleNavItemClick}>
-                Daily digest
-              </Nav.Link>
-              <Nav.Link as={NavLink} to="/trending-desk" onClick={handleNavItemClick}>
-                Trending desk
-              </Nav.Link>
+            <JsonLd
+              data={{
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                name: 'CoinsClarity site navigation',
+                itemListElement: rankableNavLinks().map((link, i) => ({
+                  '@type': 'SiteNavigationElement',
+                  position: i + 1,
+                  name: link.label,
+                  url: `${SITE_URL}${link.to}`,
+                })),
+              }}
+            />
+            <Nav className="cc-navbar__menu" aria-label="Primary">
+              {SITE_NAV.map((item) =>
+                isNavGroup(item) ? (
+                  <NavDropdown
+                    key={item.id}
+                    title={item.label}
+                    id={item.id}
+                    renderMenuOnMount
+                  >
+                    {item.links.map((link) => (
+                      <NavDropdown.Item
+                        key={link.to}
+                        as={NavLink}
+                        to={link.to}
+                        onClick={handleNavItemClick}
+                      >
+                        {link.label}
+                      </NavDropdown.Item>
+                    ))}
+                    {item.id === 'news-dropdown' && (
+                      <>
+                        <NavDropdown.Divider />
+                        <NavDropdown.Item
+                          as="a"
+                          href="https://daily.coinsclarity.com"
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={handleNavItemClick}
+                          style={{ color: 'var(--accent)', fontWeight: 700 }}
+                        >
+                          Daily — India News
+                        </NavDropdown.Item>
+                      </>
+                    )}
+                  </NavDropdown>
+                ) : (
+                  <Nav.Link
+                    key={item.to}
+                    as={NavLink}
+                    to={item.to}
+                    onClick={handleNavItemClick}
+                  >
+                    {item.label}
+                  </Nav.Link>
+                ),
+              )}
             </Nav>
 
             <Form className="cc-navbar__search" onSubmit={handleSearch}>

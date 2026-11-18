@@ -3,10 +3,13 @@ const {
   xmlUrl,
   xmlSitemap,
   buildProgrammaticPaths,
-  fetchIndexableBlogPaths,
 } = require('../lib/seo');
 
-/** Indexable original + programmatic pages (NOT syndicated /news/* aggregator URLs) */
+/**
+ * Programmatic + desk hubs only.
+ * Blog posts live in sitemap-blog.xml — do not duplicate here (wastes crawl budget).
+ * Name is historical; this is NOT a Google News NewsSitemap schema.
+ */
 module.exports = async function handler(req, res) {
   try {
     const today = new Date().toISOString().slice(0, 10);
@@ -23,19 +26,15 @@ module.exports = async function handler(req, res) {
       );
     }
 
-    const blogPaths = await fetchIndexableBlogPaths(500);
-    for (const p of blogPaths) {
-      urls.push(
-        xmlUrl(`${SITE}${p.loc}`, {
-          lastmod: p.lastmod || today,
-          changefreq: p.changefreq || 'weekly',
-          priority: p.priority || '0.65',
-        }),
-      );
-    }
-
-    // Desk archives — high crawl priority
-    for (const path of ['/daily-digest', '/trending-desk', '/live', '/blog', '/in']) {
+    for (const path of [
+      '/daily-digest',
+      '/trending-desk',
+      '/live',
+      '/blog',
+      '/predictions',
+      '/in',
+      '/market-movers',
+    ]) {
       urls.push(xmlUrl(`${SITE}${path}`, { lastmod: today, changefreq: 'daily', priority: '0.9' }));
     }
 
@@ -44,7 +43,6 @@ module.exports = async function handler(req, res) {
     return res.status(200).send(xmlSitemap(urls));
   } catch (err) {
     console.error('sitemap-news failed', err);
-    // Never 500 Google — return a minimal valid sitemap so GSC recovers
     const today = new Date().toISOString().slice(0, 10);
     const fallback = [
       xmlUrl(`${SITE}/`, { lastmod: today, changefreq: 'daily', priority: '1.0' }),

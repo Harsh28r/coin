@@ -7,7 +7,6 @@ import { useNavigate } from 'react-router-dom';
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css'; // Import skeleton CSS
 import { useLanguage } from '../context/LanguageContext';
-import { Helmet } from 'react-helmet-async';
 import { useNewsTranslation } from '../hooks/useNewsTranslation';
 import { getCryptoFallbackImage, handleImageError, isFakeImageUrl, resolveImageSrc } from '../utils/cryptoImages';
 import { buildRssBackendBasesFromEnv } from '../utils/rssBackendBases';
@@ -211,12 +210,6 @@ const ExclusiveNews: React.FC = () => {
 
   return (
     <section style={{ maxWidth: 1280, margin: '0 auto', padding: '2rem 20px' }}>
-      <Helmet>
-        <title>Exclusive News | CoinsClarity</title>
-        <meta name="description" content="Exclusive crypto stories curated with full content on-platform." />
-        <link rel="canonical" href={`${window.location.origin}/exclusive-news`} />
-      </Helmet>
-
       {/* Section header */}
       <div className="cc-section-header">
         <h2>Exclusive News</h2>
