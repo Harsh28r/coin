@@ -146,6 +146,7 @@ const AirdropDetail: React.FC = () => {
       <Helmet>
         <title>{displayItem.title} | Airdrop | CoinsClarity</title>
         <meta name="description" content={(displayItem.description || displayItem.title).slice(0, 160)} />
+        <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href={`${SITE_URL}/airdrop/${encodeURIComponent(displayItem.guid)}`} />
         <meta property="og:title" content={`${displayItem.title} | CoinsClarity`} />
         <meta property="og:description" content={displayItem.description?.slice(0, 200) || displayItem.title} />

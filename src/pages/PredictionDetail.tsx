@@ -46,6 +46,25 @@ const stanceClass = (s?: string) => {
 const DESK_BIO =
   'Elena covers macro liquidity, ETF flows, and multi-year crypto cycles for CoinsClarity. Outlooks are desk products — sourced from live market data, not recycled wire copy.';
 
+const INDEX_PREDICTIONS = new Set([
+  'bitcoin',
+  'ethereum',
+  'solana',
+  'ripple',
+  'cardano',
+  'dogecoin',
+  'avalanche-2',
+  'chainlink',
+  'binancecoin',
+  'polkadot',
+  'the-open-network',
+  'uniswap',
+  'litecoin',
+  'near',
+  'sui',
+  'stellar',
+]);
+
 const PredictionDetail: React.FC = () => {
   const { coinId = '' } = useParams<{ coinId: string }>();
   const [post, setPost] = useState<PriceOutlookPost | null>(null);
@@ -105,6 +124,9 @@ const PredictionDetail: React.FC = () => {
     `${outlook?.coinName || coinId} price prediction — scenarios, catalysts, and risks through ${outlook?.horizon || '2030'}.`;
 
   const canonical = `${SITE_URL}/prediction/${coinId}`;
+  const predictionRobots = INDEX_PREDICTIONS.has(coinId)
+    ? 'index, follow, max-image-preview:large, max-snippet:-1'
+    : 'noindex, follow';
 
   const jsonLd = useMemo(() => {
     if (!post) return null;
@@ -145,7 +167,7 @@ const PredictionDetail: React.FC = () => {
           name="keywords"
           content={`${outlook?.coinName || coinId} price prediction, ${outlook?.symbol || ''} outlook, crypto analysis, ${outlook?.horizon || '2026-2030'}`}
         />
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+        <meta name="robots" content={predictionRobots} />
         <link rel="canonical" href={canonical} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={title} />

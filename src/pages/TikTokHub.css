@@ -1,0 +1,169 @@
+.tth {
+  min-height: 100vh;
+  background: #0b1220;
+  color: #f8fafc;
+}
+
+.tth-main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 5.5rem 1.1rem 3rem;
+}
+
+.tth-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fb923c;
+}
+
+.tth-h1 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.55rem, 5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.tth-lead {
+  margin: 0 0 1.25rem;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.tth-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.tth-card {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.7rem;
+  row-gap: 0.1rem;
+  padding: 0.9rem 0.95rem;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.tth-card svg {
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: #fb923c;
+}
+
+.tth-card:hover,
+.tth-card:focus-visible {
+  border-color: rgba(251, 146, 60, 0.45);
+  color: inherit;
+}
+
+.tth-label {
+  font-weight: 750;
+  font-size: 0.98rem;
+}
+
+.tth-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.tth-bio {
+  margin: 1.25rem 0 0;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  word-break: break-all;
+}
+
+.tth-bio code {
+  display: block;
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  background: #111827;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 0.75rem;
+}
+
+.tth-faq {
+  margin-top: 2rem;
+}
+
+.tth-faq h2 {
+  font-size: 1.1rem;
+  font-weight: 750;
+  margin: 0 0 0.75rem;
+}
+
+.tth-faq details {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.7rem 0;
+}
+
+.tth-faq summary {
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 0.92rem;
+}
+
+.tth-faq p {
+  margin: 0.45rem 0 0;
+  color: #94a3b8;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.ttp-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 5.5rem 1.1rem 3rem;
+}
+
+.ttp-card {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.ttp-card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.ttp-meta {
+  margin: 0 0 0.65rem;
+  color: #fb923c;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ttp-pre {
+  white-space: pre-wrap;
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.ttp-copy {
+  border: 0;
+  background: #f97316;
+  color: #0b1220;
+  font-weight: 750;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+}

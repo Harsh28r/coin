@@ -86,9 +86,9 @@ const CHAIN_SEO: Record<
     ],
   },
   polygon: {
-    title: 'Polygon Gas Tracker — Live POL Gwei & USD Fees | CoinsClarity',
+    title: 'Polygon Gas Tracker — Live Polygon Gas Price | CoinsClarity',
     h1: 'Polygon Gas Tracker',
-    desc: 'Live Polygon gas tracker for POL gwei and USD transfer, swap and NFT mint costs. Updates every 30 seconds.',
+    desc: 'Polygon gas tracker and polygon gas fees calculator. Live POL gwei, polygon gas price, and USD swap cost. Updates every 30 seconds.',
     queryLabel: 'Polygon gas tracker',
     faqs: [
       {
@@ -104,9 +104,9 @@ const CHAIN_SEO: Record<
     ],
   },
   arbitrum: {
-    title: 'Arbitrum Gas Fees Tracker — Live Arb Gwei & USD | CoinsClarity',
+    title: 'Arbitrum Gas Fees Tracker — Live Arb Gwei | CoinsClarity',
     h1: 'Arbitrum Gas Fees Tracker',
-    desc: 'Live Arbitrum gas fees tracker with gwei and USD estimates for transfers, swaps and NFT mints on Arbitrum One.',
+    desc: 'Arbitrum gas fees tracker and arbitrum gas tracker. Live L2 gwei and USD estimates on Arbitrum One.',
     queryLabel: 'Arbitrum gas fees tracker',
     faqs: [
       {
@@ -122,9 +122,9 @@ const CHAIN_SEO: Record<
     ],
   },
   base: {
-    title: 'Base Gas Tracker — Live Base Gwei & USD Fees | CoinsClarity',
+    title: 'Base Gas Tracker — Live Base Gas Price | CoinsClarity',
     h1: 'Base Gas Tracker',
-    desc: 'Live Base gas tracker for Base L2 gwei and USD costs on transfers, swaps and NFT mints. Updates every 30 seconds.',
+    desc: 'Base gas tracker with live Base L2 gwei and USD. Free base gas price checker. Updates every 30 seconds.',
     queryLabel: 'Base gas tracker',
     faqs: [
       {
@@ -140,9 +140,9 @@ const CHAIN_SEO: Record<
     ],
   },
   optimism: {
-    title: 'Optimism Gas Tracker — Live OP Gwei & USD Fees | CoinsClarity',
+    title: 'Optimism Gas Tracker — Live OP Gas Fees | CoinsClarity',
     h1: 'Optimism Gas Tracker',
-    desc: 'Live Optimism gas tracker with gwei and USD estimates for transfers, swaps and NFT mints.',
+    desc: 'Optimism gas tracker and optimism gas fees. Live OP gwei and USD estimates.',
     queryLabel: 'Optimism gas tracker',
     faqs: [
       {
@@ -152,9 +152,9 @@ const CHAIN_SEO: Record<
     ],
   },
   bsc: {
-    title: 'BSC Gas Tracker — BNB Chain Gwei & USD Fees | CoinsClarity',
+    title: 'BSC Gas Tracker — BNB Chain Gwei Calculator | CoinsClarity',
     h1: 'BSC Gas Tracker',
-    desc: 'Live BNB Chain (BSC) gas tracker with gwei and USD costs for transfers, swaps and NFT mints.',
+    desc: 'BSC gas tracker and bsc gwei calculator. Live BNB Chain gas price and USD transfer/swap cost.',
     queryLabel: 'BSC gas tracker',
     faqs: [
       {

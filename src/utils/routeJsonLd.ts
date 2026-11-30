@@ -93,6 +93,21 @@ export function getJsonLdForRoute(pathname: string): JsonLdObject[] {
       );
       break;
 
+    case '/tiktok':
+      add(
+        webPage({
+          name: 'Bitcoin Price Today, USDT INR P2P & Crypto Tools | CoinsClarity',
+          description:
+            'TikTok landing page: live Bitcoin price, USDT INR P2P, honeypot checker, India crypto tax, ETH gas, and live news.',
+          url: abs('/tiktok'),
+        }),
+      );
+      add(crumbs(['Home', '/'], ['TikTok', '/tiktok']));
+      break;
+
+    case '/tiktok/playbook':
+      return [];
+
     case '/about':
       add(aboutPage(abs('/about')));
       add(crumbs(['Home', '/'], ['About', '/about']));

@@ -134,6 +134,25 @@ const searchCoins = async (q: string): Promise<CoinSearchHit[]> => {
   return (j?.coins || []).slice(0, 8);
 };
 
+const INDEXABLE_COMPARE = new Set([
+  'bitcoin-vs-ethereum',
+  'ethereum-vs-solana',
+  'bitcoin-vs-solana',
+  'ethereum-vs-cardano',
+  'solana-vs-avalanche-2',
+  'ripple-vs-stellar',
+  'bitcoin-vs-cardano',
+  'ethereum-vs-polkadot',
+  'binancecoin-vs-ethereum',
+  'dogecoin-vs-shiba-inu',
+  'tether-vs-ethereum',
+  'ethereum-vs-tether',
+  'monero-vs-ethereum',
+  'ethereum-vs-monero',
+  'hedera-hashgraph-vs-ethereum',
+  'ethereum-classic-vs-ethereum',
+]);
+
 const slugFromUrl = (slug?: string): [string, string] | null => {
   if (!slug) return null;
   const parts = slug.toLowerCase().split('-vs-');
@@ -213,12 +232,20 @@ const CompareCoinsPage: React.FC = () => {
     ? `https://www.coinsclarity.com/compare/${coinA.id}-vs-${coinB.id}`
     : 'https://www.coinsclarity.com/compare';
 
+  const pairKey = slug?.toLowerCase() || '';
+  const sameCoin = coinA && coinB && coinA.id === coinB.id;
+  const robots =
+    (!pairKey || INDEXABLE_COMPARE.has(pairKey)) && !sameCoin
+      ? 'index, follow, max-image-preview:large'
+      : 'noindex, follow';
+
   return (
     <>
       <CoinsNavbar />
       <Helmet>
         <title>{titleText} | CoinsClarity</title>
         <meta name="description" content={descText} />
+        <meta name="robots" content={robots} />
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content={titleText} />
         <meta property="og:description" content={descText} />

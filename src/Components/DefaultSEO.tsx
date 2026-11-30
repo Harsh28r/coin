@@ -38,9 +38,9 @@ const DefaultSEO: React.FC = () => {
           'Official crypto press releases — listings, partnerships and launches. Curated announcements, not a wire dump.',
       },
       '/compare': {
-        title: 'Compare Crypto — Market Cap & Price Comparison | CoinsClarity',
+        title: 'Compare Cryptocurrencies — Market Cap & Price | CoinsClarity',
         description:
-          'Compare cryptocurrencies side-by-side: price, market cap, supply and returns. Free crypto compare tool.',
+          'Compare cryptocurrencies side-by-side: crypto market cap comparison, price, supply and returns. Free crypto compare tool.',
       },
       '/learn': {
         title: 'Learn Cryptocurrency: Complete Guides & How-To Tutorials | CoinsClarity',
@@ -58,9 +58,9 @@ const DefaultSEO: React.FC = () => {
           'Professional crypto trading tools: profit calculator, DCA calculator, RSI scanner, funding rates, arbitrage checker, liquidation calculator, staking APY comparison. 100% free.',
       },
       '/tools/scam-check': {
-        title: 'Honeypot Checker — Free Token Scam Checker (ETH, BSC) | CoinsClarity',
+        title: 'Honeypot Checker — Free ETH & BSC Token Scam Checker | CoinsClarity',
         description:
-          'Free honeypot checker and token scam checker for ETH, BSC, Polygon and Base. Detect rugs, hidden owners and mint backdoors.',
+          'Free honeypot checker and token scam checker for ETH, BSC, Polygon, Base and Avalanche. Detect rugs, hidden owners and mint backdoors.',
       },
       '/tools/gas': {
         title: 'ETH Gas Tracker — Polygon, Arbitrum, Base & BSC Gwei | CoinsClarity',
@@ -72,29 +72,32 @@ const DefaultSEO: React.FC = () => {
         description: 'Live Ethereum gas tracker in gwei and USD for transfers, swaps and NFT mints.',
       },
       '/tools/gas/polygon': {
-        title: 'Polygon Gas Tracker — Live POL Gwei & USD Fees | CoinsClarity',
-        description: 'Live Polygon gas tracker for POL gwei and USD transfer, swap and NFT mint costs.',
+        title: 'Polygon Gas Tracker — Live Polygon Gas Price | CoinsClarity',
+        description:
+          'Polygon gas tracker and polygon gas fees calculator. Live POL gwei, polygon gas price, and USD swap cost.',
       },
       '/tools/gas/arbitrum': {
-        title: 'Arbitrum Gas Fees Tracker — Live Arb Gwei & USD | CoinsClarity',
-        description: 'Live Arbitrum gas fees tracker with gwei and USD estimates on Arbitrum One.',
+        title: 'Arbitrum Gas Fees Tracker — Live Arb Gwei | CoinsClarity',
+        description:
+          'Arbitrum gas fees tracker and arbitrum gas tracker. Live L2 gwei and USD estimates on Arbitrum One.',
       },
       '/tools/gas/base': {
-        title: 'Base Gas Tracker — Live Base Gwei & USD Fees | CoinsClarity',
-        description: 'Live Base gas tracker for Base L2 gwei and USD costs on transfers, swaps and mints.',
+        title: 'Base Gas Tracker — Live Base Gas Price | CoinsClarity',
+        description: 'Base gas tracker with live Base L2 gwei and USD. Free base gas price checker.',
       },
       '/tools/gas/optimism': {
-        title: 'Optimism Gas Tracker — Live OP Gwei & USD Fees | CoinsClarity',
-        description: 'Live Optimism gas tracker with gwei and USD estimates for common transactions.',
+        title: 'Optimism Gas Tracker — Live OP Gas Fees | CoinsClarity',
+        description: 'Optimism gas tracker and optimism gas fees. Live OP gwei and USD estimates.',
       },
       '/tools/gas/bsc': {
-        title: 'BSC Gas Tracker — BNB Chain Gwei & USD Fees | CoinsClarity',
-        description: 'Live BNB Chain gas tracker with gwei and USD costs for transfers, swaps and mints.',
+        title: 'BSC Gas Tracker — BNB Chain Gwei Calculator | CoinsClarity',
+        description:
+          'BSC gas tracker and bsc gwei calculator. Live BNB Chain gas price and USD transfer/swap cost.',
       },
       '/tools/unlocks': {
-        title: 'Token Unlock Schedule — Crypto Unlock Calendar | CoinsClarity',
+        title: 'Token Unlocks — Crypto Unlock Schedule & Calendar | CoinsClarity',
         description:
-          'Token unlock schedule and vesting calendar for 200+ coins. USD cliffs, percent of float, countdown.',
+          'Token unlocks and token unlock schedule for 200+ coins. USD cliffs, percent of float, vesting calendar.',
       },
       '/tools/funding': {
         title: 'Crypto Funding Rates — BTC ETH Perpetual Funding | CoinsClarity',
@@ -163,6 +166,15 @@ const DefaultSEO: React.FC = () => {
         description:
           'Weekly crypto market movers: top gainers, losers, ETF catalysts, and desk analysis.',
       },
+      '/tiktok': {
+        title: 'Bitcoin Price Today, USDT INR P2P & Crypto Tools | CoinsClarity',
+        description:
+          'From TikTok: live Bitcoin price, USDT INR P2P rates, honeypot checker, India crypto tax, ETH gas tracker, and live crypto news on CoinsClarity.',
+      },
+      '/tiktok/playbook': {
+        title: 'TikTok posting playbook | CoinsClarity',
+        description: 'Internal caption and keyword playbook for CoinsClarity TikTok.',
+      },
     };
     return (
       map[location.pathname] || {
@@ -184,6 +196,9 @@ const DefaultSEO: React.FC = () => {
       <meta name="description" content={description} />
       {location.pathname === '/press-news' && (
         <meta name="robots" content="noindex, follow" />
+      )}
+      {location.pathname === '/tiktok/playbook' && (
+        <meta name="robots" content="noindex, nofollow" />
       )}
       <link rel="canonical" href={url} />
       <link rel="alternate" hrefLang="en" href={url} />

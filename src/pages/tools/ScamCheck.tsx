@@ -467,9 +467,9 @@ const ScamCheckPage: React.FC = () => {
       };
     }
     return {
-      title: 'Honeypot Checker — Free Token Scam Checker (ETH, BSC) | CoinsClarity',
+      title: 'Honeypot Checker — Free ETH & BSC Token Scam Checker | CoinsClarity',
       description:
-        'Free honeypot checker and token scam checker for ETH, BSC, Polygon, Base and more. Paste a contract to detect rugs, hidden owners, mint backdoors and blacklist risks.',
+        'Free honeypot checker and token scam checker for ETH, BSC, Polygon, Base and Avalanche. Paste a contract to detect honeypot sell blocks, hidden owners, mint backdoors and blacklist risks.',
       canonical: `${SITE_URL}/tools/scam-check`,
     };
   }, [verdict, addr, reportUrl]);

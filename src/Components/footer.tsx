@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Container, Row, Col, Form, Button, Alert, InputGroup } from 'react-bootstrap';
-import { Twitter, Instagram, Facebook, Youtube, DiscIcon as Discord, ExternalLink, Send } from 'lucide-react';
+import { Twitter, Instagram, Facebook, Youtube, DiscIcon as Discord, ExternalLink, Send, Music2 } from 'lucide-react';
 import { tradeLinks } from '../utils/tradeLinks';
 import { postNewsletterSubscribe } from '../utils/newsletterSubscribe';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -60,6 +60,7 @@ const Footer: React.FC = () => {
             <div className="cc-footer__socials">
               <a href="https://x.com/coinsclarity" target="_blank" rel="noreferrer" aria-label="X (Twitter)" className="cc-footer__social"><Twitter size={16} /></a>
               <a href="https://www.instagram.com/coinsclarity" target="_blank" rel="noreferrer" aria-label="Instagram" className="cc-footer__social"><Instagram size={16} /></a>
+              <a href="https://www.tiktok.com/@coinsclarity" target="_blank" rel="noreferrer" aria-label="TikTok" className="cc-footer__social"><Music2 size={16} /></a>
               <a href="https://www.facebook.com/profile.php?id=61587166360306" target="_blank" rel="noreferrer" aria-label="Facebook" className="cc-footer__social"><Facebook size={16} /></a>
               <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube" className="cc-footer__social"><Youtube size={16} /></a>
               <a href="https://discord.gg/V2YY8nXjr5" target="_blank" rel="noreferrer" aria-label="Discord" className="cc-footer__social"><Discord size={16} /></a>
@@ -72,6 +73,7 @@ const Footer: React.FC = () => {
             <span className="cc-footer__heading">Company</span>
             <a href="/" className="cc-footer__link">Home</a>
             <a href="/about" className="cc-footer__link">About</a>
+            <a href="/tiktok" className="cc-footer__link">TikTok hub</a>
             <a href="/contact" className="cc-footer__link">Contact</a>
             <a href="/advertise" className="cc-footer__link">Advertise</a>
             <a href="mailto:hello@coinsclarity.com" className="cc-footer__link">hello@coinsclarity.com</a>

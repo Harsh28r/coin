@@ -85,6 +85,8 @@ const CalculatorPage = lazy(() => import('./pages/CalculatorPage'));
 const EtfFlowsPage = lazy(() => import('./pages/EtfFlows'));
 const EmbedFearGreed = lazy(() => import('./pages/embed/EmbedFearGreed'));
 const EmbedArb = lazy(() => import('./pages/embed/EmbedArb'));
+const TikTokHub = lazy(() => import('./pages/TikTokHub'));
+const TikTokPlaybook = lazy(() => import('./pages/TikTokPlaybook'));
 
 
 const ScrollToTop: React.FC = () => {
@@ -189,6 +191,8 @@ function App() {
                   <Route path="/embed/fear-greed" element={<EmbedFearGreed />} />
                   <Route path="/embed/arb" element={<EmbedArb />} />
                   <Route path="/" element={<LandingPage />} />
+                  <Route path="/tiktok" element={<TikTokHub />} />
+                  <Route path="/tiktok/playbook" element={<TikTokPlaybook />} />
                   <Route path="/daily-digest" element={<DailyDigestArchive />} />
                   <Route path="/trending-desk" element={<TrendingDeskArchive />} />
                   <Route path="/ai-papers" element={<AiPapersPage />} />

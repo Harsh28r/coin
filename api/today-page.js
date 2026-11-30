@@ -5,6 +5,11 @@ const {
   buildIndiaCrawlerHtml,
   buildCalcCrawlerHtml,
   buildEtfCrawlerHtml,
+  buildGasCrawlerHtml,
+  buildUnlocksCrawlerHtml,
+  buildScamCrawlerHtml,
+  buildP2pCrawlerHtml,
+  buildCompareCrawlerHtml,
 } = require('../lib/seoGrowthCrawler');
 
 /** Multi-route crawler HTML — keep as ONE serverless fn (Hobby hates new api/*.js). */
@@ -31,6 +36,18 @@ module.exports = async function handler(req, res) {
       if (!html) return res.status(404).send('Not found');
     } else if (kind === 'etf') {
       html = buildEtfCrawlerHtml();
+    } else if (kind === 'gas') {
+      html = buildGasCrawlerHtml(slug);
+      if (!html) return res.status(404).send('Not found');
+    } else if (kind === 'unlocks') {
+      html = buildUnlocksCrawlerHtml();
+    } else if (kind === 'scam') {
+      html = buildScamCrawlerHtml();
+    } else if (kind === 'p2p') {
+      html = buildP2pCrawlerHtml();
+    } else if (kind === 'compare') {
+      html = buildCompareCrawlerHtml(slug);
+      if (!html) return res.status(404).send('Not found');
     } else {
       if (!coinId) return res.status(400).send('coinId required');
       html = await buildWhyCoinCrawlerHtml(String(coinId), direction);

@@ -150,10 +150,10 @@ const TokenUnlocksPage: React.FC = () => {
     <>
       <CoinsNavbar />
       <Helmet>
-        <title>Token Unlock Schedule — Crypto Unlock Calendar | CoinsClarity</title>
+        <title>Token Unlocks — Crypto Unlock Schedule & Calendar | CoinsClarity</title>
         <meta
           name="description"
-          content="Token unlock schedule for 200+ coins. Live token unlock calendar with USD cliffs, % of float, and vesting dates. Alternative to TokenUnlocks.app."
+          content="Token unlocks and token unlock schedule for 200+ coins. Live token unlock calendar with USD cliffs, % of float, and vesting dates. Free DefiLlama-powered alternative to TokenUnlocks."
         />
         <meta
           name="keywords"
@@ -170,10 +170,10 @@ const TokenUnlocksPage: React.FC = () => {
 
           <header className="tool-head">
             <span className="tool-eyebrow">Schedules</span>
-            <h1 className="tool-title">Token Unlock Schedule</h1>
+            <h1 className="tool-title">Token Unlocks</h1>
             <p className="tool-tagline">
-              Upcoming token unlocks across 200+ crypto projects, ranked by USD value and percentage of circulating supply.
-              Live data from DefiLlama, refreshed every 5 minutes.
+              Token unlocks and token unlock schedule for 200+ crypto projects, ranked by USD value and percent of
+              circulating supply. Live token unlock calendar from DefiLlama, refreshed every 5 minutes.
             </p>
             <button className="tool-refresh" onClick={load} disabled={loading}>
               <RefreshCcw size={14} className={loading ? 'spin' : ''} /> {loading ? 'Updating…' : 'Refresh'}

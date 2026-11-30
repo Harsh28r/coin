@@ -20,6 +20,8 @@ Allow: /tools
 Allow: /tools/*
 Allow: /compare
 Allow: /compare/*
+Allow: /tiktok
+Disallow: /tiktok/playbook
 Disallow: /news/
 Disallow: /ai-news
 Disallow: /exclusive-news
@@ -27,6 +29,7 @@ Disallow: /All-exclusive-news
 Disallow: /All-Trending-news
 Disallow: /press-news
 Disallow: /search
+Disallow: /airdrop/
 Disallow: /admin
 Disallow: /main-dashboard
 Disallow: /api/

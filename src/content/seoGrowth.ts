@@ -426,10 +426,10 @@ export const CALCULATORS: CalcDef[] = [
   {
     slug: 'staking-calculator',
     path: '/tools/staking-calculator',
-    title: 'Crypto Staking Calculator — APY Estimates',
+    title: 'Crypto APY Calculator — Free Staking Yield Estimator',
     description:
-      'Estimate staking rewards from APY and principal. Compare roughly what compound vs simple yield looks like.',
-    h1: 'Staking rewards calculator',
+      'Free crypto APY calculator and staking calculator. Compound vs simple yield from principal and APY. Educational only.',
+    h1: 'Crypto APY calculator',
     intro: 'Illustrative APY math only. Real protocols have fees, lockups, slashing, and variable rates.',
     faqs: [
       {
@@ -466,10 +466,10 @@ export const CALCULATORS: CalcDef[] = [
   {
     slug: 'crypto-tax-calculator',
     path: '/tools/crypto-tax-calculator',
-    title: 'India Crypto Tax Calculator — Flat 30% Estimate',
+    title: 'Crypto Tax Calculator India — Flat 30% + TDS Estimate',
     description:
-      'Rough India VDA tax estimator using flat 30% on gains. Educational — confirm with a chartered accountant.',
-    h1: 'India crypto tax calculator',
+      'Free crypto tax calculator India. Flat 30% VDA estimate plus TDS reminder. Educational — confirm with a CA.',
+    h1: 'Crypto tax calculator India',
     intro: 'Enter estimated gains to see a ballpark 30% tax figure. Does not model surcharge, cess, or TDS precisely.',
     faqs: [
       {
