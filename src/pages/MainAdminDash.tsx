@@ -1110,12 +1110,13 @@ const MainDashboard: React.FC = () => {
 
   const renderContent = () => {
     switch (activeSection) {
+      case 'gsc':
+        return <KeywordMinerSection />;
       case 'ai-blogger':
         return (
           <>
             <AiBloggerSection />
             <TrendingDeskSection />
-            <KeywordMinerSection />
             <div className="mt-4">
               <LiveDeskAdmin />
             </div>
@@ -1328,6 +1329,12 @@ const MainDashboard: React.FC = () => {
           onClick={() => setActiveSection('blog')}
         >
           <BookOpen size={20} aria-hidden /> <span className="cms-admin__nav-label">Blog</span>
+        </Nav.Link>
+        <Nav.Link
+          className={`cms-admin__nav-link ${activeSection === 'gsc' ? 'active' : ''}`}
+          onClick={() => setActiveSection('gsc')}
+        >
+          <Search size={20} aria-hidden /> <span className="cms-admin__nav-label">GSC / Mine</span>
         </Nav.Link>
         <Nav.Link
           className={`cms-admin__nav-link ${activeSection === 'ai-blogger' ? 'active' : ''}`}
