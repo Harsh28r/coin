@@ -898,6 +898,7 @@ const MainDashboard: React.FC = () => {
   const KeywordMinerSection: React.FC = () => {
     const [status, setStatus] = React.useState<any>(null);
     const [rows, setRows] = React.useState<any[]>([]);
+    const [playbook, setPlaybook] = React.useState<any>(null);
     const [loading, setLoading] = React.useState(false);
     const [mining, setMining] = React.useState(false);
     const [msg, setMsg] = React.useState<string | null>(null);
@@ -934,6 +935,8 @@ const MainDashboard: React.FC = () => {
         const q = await minerFetch('/api/keyword-miner/queue?status=open&limit=40', { headers });
         if (q.data?.success) setRows(Array.isArray(q.data.data) ? q.data.data : []);
         else if (q.data?.error) setErr(q.data.error);
+        const pb = await minerFetch('/api/keyword-miner/playbook', { headers });
+        if (pb.data?.success) setPlaybook(pb.data);
       } catch (e: any) {
         setErr(e.message || 'Failed to load keyword miner');
       } finally {
@@ -992,9 +995,9 @@ const MainDashboard: React.FC = () => {
       <div className="p-3 mt-4 border-top">
         <div className="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
           <div>
-            <h4 className="mb-0">Keyword Miner (Semrush-lite)</h4>
+            <h4 className="mb-0">GSC AI playbook</h4>
             <div className="text-muted small">
-              Pulls GSC queries + seeds why/news hubs → approve → IndexNow / draft blog
+              Live Search Console queries → tool pages (gas, honeypot, unlocks, P2P, tax). Mine now, then do this week&apos;s 7 plays.
             </div>
           </div>
           <div className="d-flex gap-2">
@@ -1021,11 +1024,47 @@ const MainDashboard: React.FC = () => {
         {msg && <div className="alert alert-success py-2 small">{msg}</div>}
         {err && <div className="alert alert-danger py-2 small">{err}</div>}
 
+        {playbook?.thisWeek?.length > 0 && (
+          <div className="card mb-3">
+            <div className="card-body py-3">
+              <div className="fw-semibold mb-2">This week (from GSC)</div>
+              <ol className="small mb-3 ps-3">
+                {playbook.thisWeek.map((p: any) => (
+                  <li key={p.query} className="mb-2">
+                    <strong>{p.query}</strong>
+                    {' · '}
+                    pos {p.position ? Number(p.position).toFixed(1) : '—'} · {p.impressions || 0} imp
+                    <div className="text-muted">{p.do}</div>
+                  </li>
+                ))}
+              </ol>
+              {playbook.inspectUrls?.length > 0 && (
+                <div className="small mb-2">
+                  Inspect in GSC:{' '}
+                  {playbook.inspectUrls.map((u: string) => (
+                    <code key={u} className="me-2">
+                      {u}
+                    </code>
+                  ))}
+                </div>
+              )}
+              {Array.isArray(playbook.googleConsoleAi) && (
+                <ul className="small text-muted mb-0 ps-3">
+                  {playbook.googleConsoleAi.map((t: string) => (
+                    <li key={t.slice(0, 48)}>{t}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        )}
+
         <div className="table-responsive">
           <table className="table table-sm align-middle">
             <thead>
               <tr>
                 <th>Query</th>
+                <th>Bucket</th>
                 <th>Action</th>
                 <th>Path</th>
                 <th>Imp</th>
@@ -1037,7 +1076,7 @@ const MainDashboard: React.FC = () => {
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="text-muted">
+                  <td colSpan={8} className="text-muted">
                     Queue empty — hit Mine now (needs GSC SA on EC2 + seeds).
                   </td>
                 </tr>
@@ -1048,6 +1087,7 @@ const MainDashboard: React.FC = () => {
                       <div className="fw-semibold text-truncate" title={r.query}>{r.query}</div>
                       <div className="text-muted" style={{ fontSize: 11 }}>{r.source}</div>
                     </td>
+                    <td><Badge bg={r.bucket === 'ctr_leak' ? 'danger' : r.bucket === 'strike_zone' ? 'info' : 'secondary'}>{r.bucket || '—'}</Badge></td>
                     <td><Badge bg={r.action === 'create_blog' ? 'warning' : 'secondary'}>{r.action}</Badge></td>
                     <td className="small text-truncate" style={{ maxWidth: 160 }}>{r.suggestedPath || '—'}</td>
                     <td>{r.impressions ?? 0}</td>
