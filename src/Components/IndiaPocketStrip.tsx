@@ -38,7 +38,16 @@ const IndiaPocketStrip: React.FC = () => (
       <h1 className="ips-h1">Honeypot checker, USDT INR P2P, gas &amp; token unlocks</h1>
       <p className="ips-lead">
         India pocket tools. Paste a contract, check the rupee rate, don&apos;t overpay gas, see this
-        week&apos;s unlocks. Free. Share the link in your group.
+        week&apos;s unlocks. Free.
+      </p>
+      <p className="ips-tg">
+        Same numbers 3× a day on Telegram — no WhatsApp groups.
+        <a href="https://t.me/Coinsclarity_bot?start=p2p" target="_blank" rel="noreferrer">
+          Open bot
+        </a>
+        <a href="https://t.me/coinsclarity" target="_blank" rel="noreferrer">
+          Join @coinsclarity
+        </a>
       </p>
       <ul className="ips-grid">
         {TOOLS.map((t) => {

@@ -7,6 +7,7 @@ import Footer from '../../Components/footer';
 import AdSenseSlot from '../../Components/AdSenseSlot';
 import { createPriceAlert } from '../../utils/marketAlertsApi';
 import { buildRssBackendBasesFromEnv, joinBackendPath } from '../../utils/rssBackendBases';
+import TelegramJoinBar from '../../Components/TelegramJoinBar';
 import './tools.css';
 
 interface UnlockEvent {
@@ -228,6 +229,7 @@ const TokenUnlocksPage: React.FC = () => {
               <RefreshCcw size={14} className={loading ? 'spin' : ''} /> {loading ? 'Updating…' : 'Refresh'}
             </button>
           </header>
+          <TelegramJoinBar start="unlocks" />
 
           {error && (
             <div className="tool-warn"><AlertTriangle size={16} /> {error}</div>

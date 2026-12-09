@@ -7,6 +7,7 @@ import Footer from '../../Components/footer';
 import { createPriceAlert, fetchP2PBoard, type P2PBoard } from '../../utils/marketAlertsApi';
 import { tradeLinks } from '../../utils/tradeLinks';
 import { SITE_URL } from '../../utils/jsonLd';
+import TelegramJoinBar from '../../Components/TelegramJoinBar';
 import './tools.css';
 
 const ASSETS = ['USDT', 'BTC', 'ETH'];
@@ -107,6 +108,7 @@ const P2PPage: React.FC = () => {
               {loading ? 'Updating…' : 'Refresh'}
             </button>
           </header>
+          <TelegramJoinBar start="p2p" />
 
           <nav className="gas-chain-nav" aria-label="P2P asset">
             {ASSETS.map((a) => (

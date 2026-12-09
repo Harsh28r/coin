@@ -77,6 +77,28 @@
 }
 .tool-refresh:hover { color: var(--accent, #e85d2c); border-color: var(--accent, #e85d2c); }
 .tool-refresh:disabled { opacity: 0.6; cursor: wait; }
+
+.tg-join-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  margin: 0 0 1.25rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  background: rgba(37, 99, 235, 0.06);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--text-muted, #525866);
+}
+.tg-join-bar a {
+  font-weight: 700;
+  color: #1d4ed8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tg-join-bar a:hover { text-decoration: underline; }
 .spin { animation: tool-spin 1s linear infinite; }
 @keyframes tool-spin { to { transform: rotate(360deg); } }
 

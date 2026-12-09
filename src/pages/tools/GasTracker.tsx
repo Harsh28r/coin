@@ -9,6 +9,7 @@ import { breadcrumbList, faqPage, SITE_URL } from '../../utils/jsonLd';
 import './tools.css';
 import { coingeckoV3Url } from '../../utils/coingeckoUrl';
 import { nativeShareOrCopy, openWhatsApp } from '../../utils/sharePack';
+import TelegramJoinBar from '../../Components/TelegramJoinBar';
 
 interface ChainConfig {
   id: string;
@@ -423,6 +424,7 @@ const GasTrackerPage: React.FC = () => {
               WhatsApp
             </button>
           </header>
+          <TelegramJoinBar start="gas" />
 
           <nav className="gas-chain-nav" aria-label="Gas tracker by chain">
             <Link to="/tools/gas" className={!focused ? 'is-active' : undefined}>

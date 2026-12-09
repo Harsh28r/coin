@@ -28,12 +28,28 @@
 }
 
 .ips-lead {
-  margin: 0 0 1rem;
+  margin: 0 0 0.75rem;
   max-width: 40rem;
   font-size: 0.92rem;
   line-height: 1.45;
   color: #94a3b8;
 }
+
+.ips-tg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin: 0 0 1rem;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+.ips-tg a {
+  font-weight: 700;
+  color: #38bdf8;
+  text-decoration: none;
+}
+.ips-tg a:hover { text-decoration: underline; }
 
 .ips-grid {
   list-style: none;

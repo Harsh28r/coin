@@ -6,6 +6,7 @@ import CoinsNavbar from '../../Components/navbar';
 import Footer from '../../Components/footer';
 import { SITE_URL } from '../../utils/jsonLd';
 import { nativeShareOrCopy, openTelegramShare, openWhatsApp } from '../../utils/sharePack';
+import TelegramJoinBar from '../../Components/TelegramJoinBar';
 import { buildRssBackendBasesFromEnv } from '../../utils/rssBackendBases';
 import './tools.css';
 
@@ -595,6 +596,7 @@ const ScamCheckPage: React.FC = () => {
               LP presence. Free, no signup — share the report link with your group chat.
             </p>
           </header>
+          <TelegramJoinBar start="p2p" />
 
           <div className="sc-input-row">
             <select value={chain} onChange={(e) => setChain(e.target.value)} aria-label="Network">
