@@ -13,9 +13,9 @@ const DefaultSEO: React.FC = () => {
   const { title, description } = useMemo(() => {
     const map: Record<string, { title: string; description: string }> = {
       '/': {
-        title: 'Crypto News, Prices & Market Insights | CoinsClarity',
+        title: 'Honeypot Checker, USDT INR P2P, Gas & Unlocks | CoinsClarity',
         description:
-          'Stay updated with real-time crypto news, crypto market trends, and curated cryptocurrency insights. Explore in-depth crypto analysis and learn about cryptocurrencies on CoinsClarity.',
+          'India crypto tools: free honeypot checker, live USDT INR P2P, multi-chain gas tracker, and token unlocks. Share reports in WhatsApp.',
       },
       '/listings': {
         title: 'Latest Crypto Exchange Listings & New Token Pairs | CoinsClarity',

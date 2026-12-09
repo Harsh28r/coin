@@ -8,6 +8,7 @@ import JsonLd from '../../Components/JsonLd';
 import { breadcrumbList, faqPage, SITE_URL } from '../../utils/jsonLd';
 import './tools.css';
 import { coingeckoV3Url } from '../../utils/coingeckoUrl';
+import { nativeShareOrCopy, openWhatsApp } from '../../utils/sharePack';
 
 interface ChainConfig {
   id: string;
@@ -399,16 +400,27 @@ const GasTrackerPage: React.FC = () => {
                 const r = focusId ? readings[focusId] : readings.ethereum;
                 const label = focused ? seo.h1 : 'ETH Gas Tracker';
                 const gwei = r ? fmtGwei(r.standard) : '—';
-                const text = `${label}: ${gwei} gwei (standard) · ${canonical}`;
-                if (navigator.share) {
-                  navigator.share({ title: label, text, url: canonical }).catch(() => {});
-                } else {
-                  navigator.clipboard?.writeText(text);
-                  window.alert('Copied gas snapshot link');
-                }
+                const text = `${label}: ${gwei} gwei (standard)`;
+                nativeShareOrCopy({ title: label, text, url: canonical }).then((how) => {
+                  if (how === 'copied') window.alert('Copied gas snapshot');
+                });
               }}
             >
               Share
+            </button>
+            <button
+              type="button"
+              className="tool-refresh"
+              style={{ marginLeft: 8 }}
+              onClick={() => {
+                const focusId = focused?.id;
+                const r = focusId ? readings[focusId] : readings.ethereum;
+                const label = focused ? seo.h1 : 'ETH Gas Tracker';
+                const gwei = r ? fmtGwei(r.standard) : '—';
+                openWhatsApp(`${label}: ${gwei} gwei (standard)\n${canonical}`);
+              }}
+            >
+              WhatsApp
             </button>
           </header>
 

@@ -428,6 +428,11 @@
 .sc-share-row button:hover {
   background: rgba(0, 0, 0, 0.06);
 }
+.sc-share-row__wa {
+  background: #128c7e !important;
+  border-color: #128c7e !important;
+  color: #fff !important;
+}
 
 .sc-paste {
   padding: 12px 14px !important;

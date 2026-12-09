@@ -15,10 +15,17 @@ type Tool = {
 
 const TOOLS: Tool[] = [
   {
-    to: '/tools/fear-greed',
-    title: 'Fear & Greed Index',
-    dek: 'Live sentiment gauge plus 30-day history — know when the crowd is wrong.',
-    emoji: '📈',
+    to: '/tools/scam-check',
+    title: 'Honeypot checker',
+    dek: 'Paste a contract — score it, then share the report in WhatsApp.',
+    emoji: '🛡️',
+    wide: true,
+  },
+  {
+    to: '/tools/p2p',
+    title: 'USDT INR P2P',
+    dek: 'Live UPI buy and sell board vs exchange INR.',
+    emoji: '🇮🇳',
     wide: true,
   },
   {
@@ -29,16 +36,9 @@ const TOOLS: Tool[] = [
     wide: true,
   },
   {
-    to: '/tools/scam-check',
-    title: 'Scam & honeypot check',
-    dek: 'Paste a contract — quick security read before you ape.',
-    emoji: '🛡️',
-    wide: true,
-  },
-  {
     to: '/tools/unlocks',
-    title: 'Token unlock calendar',
-    dek: 'Upcoming cliffs across 200+ projects.',
+    title: 'Token unlocks',
+    dek: 'This week’s cliffs across 200+ projects.',
     emoji: '🗓️',
   },
   {
@@ -70,7 +70,7 @@ const LandingToolsShowcase: React.FC = () => (
       <header className="lts__head">
         <span className="lts__eyebrow">Free tools</span>
         <h2 id="lts-heading" className="lts__title">
-          Everything you need besides the headline
+          Four tools worth opening every day
         </h2>
         <p className="lts__sub">
           Same data rigor as our news — built for traders and researchers. Tap any card; no account

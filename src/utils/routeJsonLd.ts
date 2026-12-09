@@ -85,9 +85,9 @@ export function getJsonLdForRoute(pathname: string): JsonLdObject[] {
     case '/':
       add(
         webPage({
-          name: 'CoinsClarity – Crypto News, Listings & Markets',
+          name: 'Honeypot Checker, USDT INR P2P, Gas & Unlocks | CoinsClarity',
           description:
-            'Real-time cryptocurrency news, Bitcoin and Ethereum updates, exchange listings, market data, and free crypto tools.',
+            'India crypto tools: honeypot checker, USDT INR P2P, multi-chain gas tracker, and token unlocks. News and prices below.',
           url: abs('/'),
         }),
       );

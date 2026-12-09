@@ -23,6 +23,7 @@ import AirdropSection from '../Components/AirdropSection';
 import LandingToolsShowcase from '../Components/LandingToolsShowcase';
 import LandingEditorialStrip from '../Components/LandingEditorialStrip';
 import LandingSeoHub from '../Components/LandingSeoHub';
+import IndiaPocketStrip from '../Components/IndiaPocketStrip';
 import CoinpediaPartner from '../Components/CoinpediaPartner';
 import LandingLiveStrip from '../Components/LandingLiveStrip';
 import LandingEventsStrip from '../Components/LandingEventsStrip';
@@ -61,20 +62,20 @@ const LandingPage: React.FC = () => {
     >
       <div className="content-wrapper" style={{ width: '100%', maxWidth: 'none', margin: 0, background: '#0b1220' }}>
         <Helmet prioritizeSeoTags>
-          <title>Crypto News, Prices & Market Insights | CoinsClarity</title>
-          <meta name="description" content="Stay updated with real-time crypto news, crypto market trends, and curated cryptocurrency insights. Explore in-depth crypto analysis and learn about cryptocurrencies on CoinsClarity." />
+          <title>Honeypot Checker, USDT INR P2P, Gas & Unlocks | CoinsClarity</title>
+          <meta name="description" content="India crypto tools: free honeypot checker, live USDT INR P2P, multi-chain gas tracker, and token unlocks. Share reports in WhatsApp. News below." />
           <meta name="218eb9409bbc8f9e005400f6e6a7ed5ddfc4b5ac" content="218eb9409bbc8f9e005400f6e6a7ed5ddfc4b5ac" />
-          <meta name="keywords" content="crypto news, bitcoin news, ethereum news, coin listings, market analysis, arbitrage, ai crypto news" />
+          <meta name="keywords" content="honeypot checker, usdt inr p2p, polygon gas tracker, token unlocks, crypto tax india" />
           <link rel="canonical" href="https://www.coinsclarity.com/" />
           <meta property="og:type" content="website" />
-          <meta property="og:title" content="Crypto News, Prices & Market Insights | CoinsClarity" />
-          <meta property="og:description" content="Stay updated with real-time crypto news, crypto market trends, and curated cryptocurrency insights." />
+          <meta property="og:title" content="Honeypot Checker, USDT INR P2P, Gas & Unlocks | CoinsClarity" />
+          <meta property="og:description" content="India pocket tools: paste a contract, check USDT-INR, gas, and this week’s unlocks. Free." />
           <meta property="og:url" content="https://www.coinsclarity.com/" />
           <meta property="og:image" content="https://www.coinsclarity.com/image.png" />
           <meta property="og:site_name" content="CoinsClarity" />
           <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content="Crypto News, Prices & Market Insights | CoinsClarity" />
-          <meta name="twitter:description" content="Stay updated with real-time crypto news, crypto market trends, and curated cryptocurrency insights." />
+          <meta name="twitter:title" content="Honeypot Checker, USDT INR P2P, Gas & Unlocks | CoinsClarity" />
+          <meta name="twitter:description" content="India pocket tools: paste a contract, check USDT-INR, gas, and this week’s unlocks." />
           <meta name="twitter:image" content="https://www.coinsclarity.com/image.png" />
         </Helmet>
 
@@ -83,6 +84,9 @@ const LandingPage: React.FC = () => {
 
         {/* 2) Nav */}
         <CoinsNavbar />
+
+        {/* 2b) Product first — four tools, not the wire */}
+        <IndiaPocketStrip />
 
         {/* 3) LIVE ticker */}
         <CryptoBreakingBanner />

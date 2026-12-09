@@ -262,7 +262,7 @@ const EditorialHero: React.FC = () => {
             </div>
             <div className="cc-hero__lead-body">
               <span className="cc-eyebrow">{lead.category || 'Top Story'}</span>
-              <h1 className="cc-hero__lead-title">{lead.title}</h1>
+              <h2 className="cc-hero__lead-title">{lead.title}</h2>
               {lead.description && (
                 <p className="cc-hero__lead-dek">{lead.description}</p>
               )}

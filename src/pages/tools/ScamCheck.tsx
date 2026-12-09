@@ -5,6 +5,7 @@ import { ArrowLeft, Check, Copy, HelpCircle, ShieldAlert, ShieldCheck, ShieldX, 
 import CoinsNavbar from '../../Components/navbar';
 import Footer from '../../Components/footer';
 import { SITE_URL } from '../../utils/jsonLd';
+import { nativeShareOrCopy, openTelegramShare, openWhatsApp } from '../../utils/sharePack';
 import { buildRssBackendBasesFromEnv } from '../../utils/rssBackendBases';
 import './tools.css';
 
@@ -474,9 +475,20 @@ const ScamCheckPage: React.FC = () => {
     };
   }, [verdict, addr, reportUrl]);
 
+  const honeypotPack = () => {
+    if (!verdict) return { title: 'Honeypot checker', text: '', url: reportUrl };
+    const label = verdict.symbol || addr.slice(0, 8);
+    return {
+      title: `${label} honeypot check`,
+      text: `${label} scored ${verdict.score}/100 on CoinsClarity honeypot checker (${verdict.failedCount} flags).`,
+      url: reportUrl,
+    };
+  };
+
   const copyShareLink = async () => {
+    const pack = honeypotPack();
     try {
-      await navigator.clipboard.writeText(reportUrl);
+      await nativeShareOrCopy(pack);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
@@ -509,21 +521,25 @@ const ScamCheckPage: React.FC = () => {
   };
 
   const shareTweet = () => {
-    if (!verdict) return;
-    const label = verdict.symbol || addr.slice(0, 8);
-    const text = `${label} scored ${verdict.score}/100 on CoinsClarity honeypot check (${verdict.failedCount} flags). ${reportUrl}`;
-    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-  };
-
-  const shareTelegram = () => {
-    if (!verdict) return;
-    const label = verdict.symbol || addr.slice(0, 8);
-    const text = `${label} scored ${verdict.score}/100 — ${verdict.summary}`;
+    const pack = honeypotPack();
+    if (!pack.text) return;
     window.open(
-      `https://t.me/share/url?url=${encodeURIComponent(reportUrl)}&text=${encodeURIComponent(text)}`,
+      `https://twitter.com/intent/tweet?text=${encodeURIComponent(`${pack.text} ${pack.url}`)}`,
       '_blank',
       'noopener',
     );
+  };
+
+  const shareTelegram = () => {
+    const pack = honeypotPack();
+    if (!pack.text) return;
+    openTelegramShare(pack.url, pack.text);
+  };
+
+  const shareWhatsApp = () => {
+    const pack = honeypotPack();
+    if (!pack.text) return;
+    openWhatsApp(`${pack.text}\n${pack.url}`);
   };
 
   const visibleChecks = useMemo(() => {
@@ -699,14 +715,17 @@ const ScamCheckPage: React.FC = () => {
                         Explorer →
                       </a>
                     )}
+                    <button type="button" className="sc-share-row__wa" onClick={shareWhatsApp}>
+                      WhatsApp
+                    </button>
+                    <button type="button" onClick={shareTelegram}>
+                      Telegram
+                    </button>
                     <button type="button" onClick={copyShareLink}>
-                      <Copy size={13} /> {copied ? 'Copied' : 'Copy link'}
+                      <Copy size={13} /> {copied ? 'Copied' : 'Copy + share'}
                     </button>
                     <button type="button" onClick={shareTweet}>
                       Post on X
-                    </button>
-                    <button type="button" onClick={shareTelegram}>
-                      Share Telegram
                     </button>
                   </div>
                 </div>
