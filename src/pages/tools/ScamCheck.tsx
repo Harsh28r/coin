@@ -717,11 +717,11 @@ const ScamCheckPage: React.FC = () => {
                         Explorer →
                       </a>
                     )}
+                    <button type="button" className="sc-share-row__tg" onClick={shareTelegram}>
+                      Send to a Telegram group
+                    </button>
                     <button type="button" className="sc-share-row__wa" onClick={shareWhatsApp}>
                       WhatsApp
-                    </button>
-                    <button type="button" onClick={shareTelegram}>
-                      Telegram
                     </button>
                     <button type="button" onClick={copyShareLink}>
                       <Copy size={13} /> {copied ? 'Copied' : 'Copy + share'}

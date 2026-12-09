@@ -455,6 +455,13 @@
   border-color: #128c7e !important;
   color: #fff !important;
 }
+.sc-share-row__tg {
+  background: #229ed9 !important;
+  border-color: #229ed9 !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  padding: 8px 14px !important;
+}
 
 .sc-paste {
   padding: 12px 14px !important;

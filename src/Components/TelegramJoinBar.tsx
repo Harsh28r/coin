@@ -9,6 +9,9 @@ const TelegramJoinBar: React.FC<{ start?: string }> = ({ start = 'p2p' }) => (
     <a href={`https://t.me/Coinsclarity_bot?start=${start}`} target="_blank" rel="noreferrer">
       Open bot
     </a>
+    <a href="https://t.me/Coinsclarity_bot?startgroup=p2p" target="_blank" rel="noreferrer">
+      Add bot to a group
+    </a>
     <a href={CHANNEL} target="_blank" rel="noreferrer">
       Join @coinsclarity
     </a>
