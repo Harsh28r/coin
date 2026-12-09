@@ -53,14 +53,14 @@ const DefaultSEO: React.FC = () => {
           'Track upcoming crypto events, conferences, and important dates in the digital asset space.',
       },
       '/tools': {
-        title: 'Free Crypto Trading Tools & Calculators | CoinsClarity',
+        title: 'Honeypot Checker, USDT INR P2P, Gas & Unlocks | CoinsClarity',
         description:
-          'Professional crypto trading tools: profit calculator, DCA calculator, RSI scanner, funding rates, arbitrage checker, liquidation calculator, staking APY comparison. 100% free.',
+          'India crypto tools: free honeypot checker (BSC & ETH), live USDT to INR P2P, gas tracker and token unlocks. Calculators below.',
       },
       '/tools/scam-check': {
-        title: 'Honeypot Checker — Free ETH & BSC Token Scam Checker | CoinsClarity',
+        title: 'BSC & ETH Honeypot Checker — Free Token Scam Scan | CoinsClarity',
         description:
-          'Free honeypot checker and token scam checker for ETH, BSC, Polygon, Base and Avalanche. Detect rugs, hidden owners and mint backdoors.',
+          'Free honeypot checker for BNB Chain and Ethereum. Paste a contract to catch sell blocks, hidden owners and mint backdoors.',
       },
       '/tools/gas': {
         title: 'ETH Gas Tracker — Polygon, Arbitrum, Base & BSC Gwei | CoinsClarity',
@@ -105,9 +105,9 @@ const DefaultSEO: React.FC = () => {
           'Live perpetual funding rates for BTC, ETH, SOL and more. 8h rate, annualized, mark price.',
       },
       '/tools/p2p': {
-        title: 'USDT INR P2P Rate — UPI Buy & Sell Board | CoinsClarity',
+        title: 'USDT to INR P2P Rate Today — Live UPI Board | CoinsClarity',
         description:
-          'Live USDT/INR P2P with UPI filter, premium vs exchange INR, Binance + OKX ads. Free India P2P board.',
+          'USDT to INR P2P rate today with UPI filter. Binance + OKX ads vs exchange INR. Free India board — not escrow.',
       },
       '/tools/liquidations': {
         title: 'Crypto Liquidation Levels — BTC ETH Cascade Map | CoinsClarity',

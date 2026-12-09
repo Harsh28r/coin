@@ -469,9 +469,9 @@ const ScamCheckPage: React.FC = () => {
       };
     }
     return {
-      title: 'Honeypot Checker — Free ETH & BSC Token Scam Checker | CoinsClarity',
+      title: 'BSC & ETH Honeypot Checker — Free Token Scam Scan | CoinsClarity',
       description:
-        'Free honeypot checker and token scam checker for ETH, BSC, Polygon, Base and Avalanche. Paste a contract to detect honeypot sell blocks, hidden owners, mint backdoors and blacklist risks.',
+        'Free honeypot checker for BNB Chain and Ethereum. Paste a 0x contract to catch sell blocks, hidden owners, mint backdoors and blacklist risk.',
       canonical: `${SITE_URL}/tools/scam-check`,
     };
   }, [verdict, addr, reportUrl]);
@@ -909,11 +909,11 @@ const ScamCheckPage: React.FC = () => {
           )}
 
           <section className="tool-prose">
-            <h2>Honeypot checker for ETH, BSC and more</h2>
+            <h2>Honeypot checker for BSC and ETH</h2>
             <p>
               Paste any 0x contract. This honeypot checker (GoPlus) simulates buy and sell. Works as a token scam checker
-              on Ethereum, BNB Chain, Polygon, Arbitrum, Optimism, Base and Avalanche — same idea as Token Sniffer, no
-              signup.
+              on BNB Chain, Ethereum, Polygon, Arbitrum, Optimism, Base and Avalanche — same job as Token Sniffer, no
+              signup. Indians: scan a contract from a Telegram forward before you pay USDT.
             </p>
 
             <h2>How the honeypot &amp; scam audit works</h2>

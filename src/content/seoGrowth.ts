@@ -176,9 +176,9 @@ export const INDIA_GUIDES: IndiaGuide[] = [
   },
   {
     slug: 'scam-check-guide',
-    title: 'Crypto Scam Check Guide for India — Honeypots & Fake Tokens',
+    title: 'Honeypot Checker Guide for India — BSC & ETH Token Scams',
     description:
-      'How Indian traders get drained by honeypots and fake airdrops. Use CoinsClarity scam-check before you approve any contract.',
+      'How Indian traders get drained by honeypot tokens on BSC and ETH. Run the free CoinsClarity honeypot checker before you approve any contract.',
     eyebrow: 'India desk',
     intro:
       'Most retail losses in India are not “market dumps” — they are approvals to malicious contracts and fake support agents.',

@@ -362,17 +362,16 @@ export function getJsonLdForRoute(pathname: string): JsonLdObject[] {
     case '/tools':
       add(
         webApplication({
-          name: 'CoinsClarity Crypto Tools',
-          description: 'Free professional crypto trading tools and calculators.',
+          name: 'CoinsClarity India crypto tools',
+          description:
+            'Honeypot checker, USDT to INR P2P, gas tracker, token unlocks, and free calculators.',
           url: abs('/tools'),
           features: [
-            'Profit Calculator',
-            'DCA Calculator',
-            'RSI Scanner',
-            'Funding Rates',
-            'Arbitrage Checker',
-            'Gas Tracker',
-            'Token Unlock Calendar',
+            'Honeypot checker',
+            'USDT INR P2P',
+            'Gas tracker',
+            'Token unlock calendar',
+            'Profit calculator',
           ],
         }),
       );
@@ -447,13 +446,44 @@ export function getJsonLdForRoute(pathname: string): JsonLdObject[] {
       add(crumbs(['Home', '/'], ['Tools', '/tools'], ['ETH Gas Tracker', '/tools/gas']));
       break;
 
+    case '/tools/p2p':
+      add(
+        webApplication({
+          name: 'USDT to INR P2P rate',
+          description: 'Live USDT to INR P2P board with UPI filter. Binance and OKX ads.',
+          url: abs('/tools/p2p'),
+          features: ['USDT INR P2P', 'UPI filter', 'Binance and OKX'],
+        }),
+      );
+      add(
+        faqPage([
+          {
+            question: 'What is the USDT to INR P2P rate today?',
+            answer:
+              'Open /tools/p2p for the live UPI book. Buy and sell ads move with bank risk. CoinsClarity is not escrow.',
+          },
+          {
+            question: 'Is this Binance P2P?',
+            answer:
+              'We list public Binance and OKX P2P ads. You trade on those venues. We are a rate radar only.',
+          },
+          {
+            question: 'Can I pay with UPI?',
+            answer:
+              'Yes. Use the UPI filter, then complete payment inside the exchange P2P chat — not to a Telegram agent.',
+          },
+        ]),
+      );
+      add(crumbs(['Home', '/'], ['Tools', '/tools'], ['USDT INR P2P', '/tools/p2p']));
+      break;
+
     case '/tools/scam-check':
       add(
         webApplication({
           name: 'Honeypot Checker',
-          description: 'Free honeypot checker and token scam checker for ETH, BSC and more.',
+          description: 'Free honeypot checker for BSC and ETH. Token scam checker, no signup.',
           url: abs('/tools/scam-check'),
-          features: ['Honeypot checker', 'Token scam checker', 'ETH and BSC'],
+          features: ['Honeypot checker', 'BSC token scam checker', 'ETH honeypot scan'],
         }),
       );
       add(
@@ -497,7 +527,7 @@ export function getJsonLdForRoute(pathname: string): JsonLdObject[] {
           {
             question: 'Is this a token unlock calendar like TokenUnlocks?',
             answer:
-              'Yes in function. CoinsClarity uses DefiLlama emissions data, filterable by week, month or $10M+ unlocks. Free, no account.',
+              'Yes in function. CoinsClarity merges free unlock calendars (including TokenUnlocks.org and AlphaGrowth), filterable by week, month or large USD cliffs. Free, no account.',
           },
         ]),
       );

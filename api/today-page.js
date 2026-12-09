@@ -44,7 +44,7 @@ module.exports = async function handler(req, res) {
     } else if (kind === 'scam') {
       html = buildScamCrawlerHtml();
     } else if (kind === 'p2p') {
-      html = buildP2pCrawlerHtml();
+      html = await buildP2pCrawlerHtml();
     } else if (kind === 'compare') {
       html = buildCompareCrawlerHtml(slug);
       if (!html) return res.status(404).send('Not found');

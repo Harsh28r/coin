@@ -122,26 +122,26 @@ const CryptoTools: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Free Crypto Trading Tools & Calculators | CoinsClarity</title>
-        <meta name="description" content="Professional crypto trading tools: arbitrage scanner, funding rates, whale tracker, RSI scanner, liquidation heatmap, staking APY comparison, profit calculator, DCA calculator. 100% free, no signup." />
+        <title>Honeypot Checker, USDT INR P2P, Gas & Unlocks | CoinsClarity</title>
+        <meta name="description" content="India crypto tools: free honeypot checker (BSC and ETH), live USDT to INR P2P, gas tracker, token unlocks, plus calculators. 100% free, no signup." />
         <link rel="canonical" href="https://www.coinsclarity.com/tools" />
         
         {/* Open Graph */}
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Free Crypto Trading Tools & Calculators | CoinsClarity" />
-        <meta property="og:description" content="10+ professional crypto trading tools: RSI scanner, funding rates, arbitrage checker, liquidation heatmap, staking APY comparison. 100% free." />
+        <meta property="og:title" content="Honeypot Checker, USDT INR P2P, Gas & Unlocks | CoinsClarity" />
+        <meta property="og:description" content="India crypto tools: honeypot checker, USDT to INR P2P, gas tracker, token unlocks. Free, no signup." />
         <meta property="og:url" content="https://www.coinsclarity.com/tools" />
         <meta property="og:image" content="https://www.coinsclarity.com/image.png" />
         <meta property="og:site_name" content="CoinsClarity" />
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Free Crypto Trading Tools | CoinsClarity" />
-        <meta name="twitter:description" content="Professional crypto calculators & trading tools. RSI scanner, funding rates, arbitrage, staking APY. Free forever." />
+        <meta name="twitter:title" content="Honeypot Checker & USDT INR P2P | CoinsClarity" />
+        <meta name="twitter:description" content="Free honeypot checker, USDT to INR P2P, gas tracker and unlocks for India." />
         <meta name="twitter:image" content="https://www.coinsclarity.com/image.png" />
         
         {/* Additional SEO */}
-        <meta name="keywords" content="crypto calculator, bitcoin profit calculator, DCA calculator, crypto arbitrage, funding rates, RSI scanner, liquidation calculator, staking APY, gas tracker, crypto tools free" />
+        <meta name="keywords" content="honeypot checker, usdt inr p2p, usdt to inr, bsc honeypot, eth gas tracker, token unlocks, crypto tools india" />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="CoinsClarity" />
       </Helmet>
@@ -153,10 +153,10 @@ const CryptoTools: React.FC = () => {
           {/* Header */}
           <div className="text-center mb-4">
             <h1 className="fw-bold mb-2" style={{ fontSize: '2rem' }}>
-              🛠️ Crypto Trading Tools
+              Honeypot checker, USDT INR P2P, gas &amp; unlocks
             </h1>
             <p className="text-muted mb-3">
-              Professional trading tools. 100% free, no signup required.
+              India pocket tools first. Calculators below. Free, no signup.
             </p>
             
             {/* Fear & Greed Widget */}
@@ -198,12 +198,12 @@ const CryptoTools: React.FC = () => {
             </div>
             <div className="row g-3">
               {[
+                { to: '/tools/scam-check',  emoji: '🛡️', title: 'Honeypot checker (BSC & ETH)', dek: 'Paste a 0x contract — sell-block and rug flags.' },
+                { to: '/tools/p2p',         emoji: '🇮🇳', title: 'USDT to INR P2P rate today', dek: 'Live UPI board, Binance + OKX ads.' },
+                { to: '/tools/gas',         emoji: '⛽', title: 'ETH & Polygon gas tracker', dek: 'Live gwei and USD across L2s and BSC.' },
+                { to: '/tools/unlocks',     emoji: '🗓️', title: 'Token unlock calendar', dek: 'This week’s USD cliffs.' },
                 { to: '/tools/fear-greed',  emoji: '📈', title: 'Fear & Greed Index',  dek: 'Live crypto sentiment gauge with 30-day history.' },
-                { to: '/tools/gas',         emoji: '⛽', title: 'Multi-chain Gas Tracker', dek: 'Live gas across ETH, Polygon, Arbitrum, Base, Optimism, BNB.' },
-                { to: '/tools/p2p',         emoji: '🇮🇳', title: 'USDT INR P2P Rate', dek: 'Live Binance P2P buy/sell board for India.' },
                 { to: '/tools/funding',     emoji: '📊', title: 'Funding Rates', dek: 'Perp funding + annualized for BTC, ETH, SOL…' },
-                { to: '/tools/scam-check',  emoji: '🛡️', title: 'Scam & Honeypot Checker', dek: 'Paste any token contract — get a 10-point security audit.' },
-                { to: '/tools/unlocks',     emoji: '🗓️', title: 'Token Unlock Calendar', dek: 'Upcoming cliffs across 200+ projects.' },
                 { to: '/tools/profit-calculator', emoji: '🧮', title: 'Profit Calculator', dek: 'ROI from buy/sell price and size.' },
                 { to: '/tools/crypto-tax-calculator', emoji: '🧾', title: 'India Tax Calculator', dek: 'Flat 30% VDA estimate — educational.' },
                 { to: '/tools/dca-calculator', emoji: '📅', title: 'DCA Calculator', dek: 'Plan weekly/monthly buys.' },

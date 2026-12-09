@@ -77,16 +77,16 @@ const P2PPage: React.FC = () => {
     );
   };
 
-  const titleAsset = asset === 'USDT' ? 'USDT INR P2P Rate' : `${asset} INR P2P Rate`;
+  const titleAsset = asset === 'USDT' ? 'USDT to INR P2P rate today' : `${asset} to INR P2P rate`;
 
   return (
     <>
       <CoinsNavbar />
       <Helmet>
-        <title>{titleAsset} — UPI Buy &amp; Sell Board | CoinsClarity</title>
+        <title>{titleAsset} — Live UPI Board | CoinsClarity</title>
         <meta
           name="description"
-          content={`Live ${asset}/INR P2P rates with UPI filter, exchange premium vs spot, Binance + OKX ads. Free India crypto P2P board — not an escrow.`}
+          content={`Live ${asset} to INR P2P rate with UPI filter, premium vs exchange INR, Binance + OKX ads. Free India board — not escrow.`}
         />
         <link rel="canonical" href={`${SITE_URL}/tools/p2p`} />
       </Helmet>
@@ -100,8 +100,8 @@ const P2PPage: React.FC = () => {
             <span className="tool-eyebrow">India · P2P lite</span>
             <h1 className="tool-title">{titleAsset}</h1>
             <p className="tool-tagline">
-              Live ads from Binance + OKX. UPI filter, premium vs exchange INR, alerts. We are a
-              radar — not your counterparty.
+              USDT to INR P2P rate today from Binance and OKX. UPI filter, premium vs exchange INR.
+              Radar only — we do not escrow.
             </p>
             <button type="button" className="tool-refresh" onClick={() => load()} disabled={loading}>
               <RefreshCcw size={14} className={loading ? 'spin' : ''} />{' '}
@@ -324,7 +324,7 @@ const P2PPage: React.FC = () => {
           )}
 
           <section className="tool-prose">
-            <h2>USDT INR P2P lite — rate board, not a network</h2>
+            <h2>USDT to INR P2P — rate board, not a network</h2>
             <p>
               CoinsClarity shows public Binance and OKX P2P ads, optional UPI-only filter, and the
               premium versus an exchange INR reference. We do not escrow INR or crypto. Trade on the
@@ -332,10 +332,20 @@ const P2PPage: React.FC = () => {
             </p>
             <p className="tool-tagline">{board?.disclaimer}</p>
             <div className="gas-faq">
+              <h3>What is the USDT to INR P2P rate today?</h3>
+              <p>
+                The numbers at the top of this page. Refresh for the live UPI book. Do not trust a
+                screenshot from a Telegram group.
+              </p>
               <h3>What is P2P premium?</h3>
               <p>
                 If best P2P buy is ₹87 and exchange INR ref is ₹84, premium is ~3.6%. High premium
                 usually means UPI friction or risk — not free alpha.
+              </p>
+              <h3>Is this Binance P2P?</h3>
+              <p>
+                We list public Binance and OKX ads. You complete the trade on those sites. CoinsClarity
+                is not your counterparty.
               </p>
             </div>
           </section>
@@ -343,17 +353,17 @@ const P2PPage: React.FC = () => {
           <section className="tool-cross">
             <h3>Related</h3>
             <div className="tool-cross-grid">
-              <Link to="/alerts" className="tool-cross-card">
-                <h4>Price alerts</h4>
-                <p>USD coin alerts + manage list</p>
+              <Link to="/in/buy-usdt" className="tool-cross-card">
+                <h4>Buy USDT in India</h4>
+                <p>UPI + P2P checklist</p>
               </Link>
-              <Link to="/portfolio" className="tool-cross-card">
-                <h4>Portfolio (INR)</h4>
-                <p>Track holdings in USD and INR</p>
+              <Link to="/tools/scam-check" className="tool-cross-card">
+                <h4>Honeypot checker</h4>
+                <p>Scan a contract before you buy</p>
               </Link>
-              <Link to="/tools/funding" className="tool-cross-card">
-                <h4>Funding rates</h4>
-                <p>Perp funding board</p>
+              <Link to="/in/usdt-inr-p2p" className="tool-cross-card">
+                <h4>P2P spreads</h4>
+                <p>How buy vs sell ads work</p>
               </Link>
             </div>
           </section>
