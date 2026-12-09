@@ -6,6 +6,7 @@ import CoinsNavbar from '../../Components/navbar';
 import Footer from '../../Components/footer';
 import AdSenseSlot from '../../Components/AdSenseSlot';
 import { createPriceAlert } from '../../utils/marketAlertsApi';
+import { buildRssBackendBasesFromEnv, joinBackendPath } from '../../utils/rssBackendBases';
 import './tools.css';
 
 interface UnlockEvent {
@@ -18,7 +19,7 @@ interface UnlockEvent {
   totalSupplyUSD: number;
   pctOfFloat: number;        // unlocks as % of circulating
   category?: string;         // "team", "investors", "community", etc.
-  defillamaSlug?: string;
+  geckoId?: string;
 }
 
 const fmtUsd = (v: number): string => {
@@ -44,58 +45,106 @@ const fmtDate = (ts: number): string =>
     month: 'short', day: 'numeric', year: 'numeric',
   });
 
-const PROXY = 'https://corsproxy.io/?';
+const MIN_USD = 50_000;
 
-const fetchJson = async (url: string): Promise<any> => {
-  const tries = [url, `${PROXY}${encodeURIComponent(url)}`];
-  for (const t of tries) {
-    try {
-      const r = await fetch(t, { signal: AbortSignal.timeout(15000) });
-      if (!r.ok) continue;
-      return await r.json();
-    } catch {}
-  }
-  return null;
+const unixFromDate = (raw: unknown): number => {
+  if (!raw) return 0;
+  if (typeof raw === 'number') return raw > 1e12 ? Math.floor(raw / 1000) : Math.floor(raw);
+  const t = Date.parse(String(raw));
+  return Number.isFinite(t) ? Math.floor(t / 1000) : 0;
 };
 
-// DefiLlama emissions endpoint — free, no key.
-// Each protocol object contains an `events` array with future unlock cliffs.
-const fetchUnlocks = async (): Promise<UnlockEvent[]> => {
-  const data = await fetchJson('https://api.llama.fi/emissions');
-  if (!Array.isArray(data)) return [];
+const normalizeRow = (row: any): UnlockEvent | null => {
+  if (!row) return null;
+  const ts = Number(row.unlockTs) || unixFromDate(row.unlock_at || row.date);
+  const usd = Number(row.unlockUSD ?? row.value_usd ?? row.usd);
+  if (!ts || !Number.isFinite(usd) || usd < MIN_USD) return null;
+  const symbol = String(row.symbol || row.project?.symbol || row.token || '')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '')
+    .slice(0, 12);
+  if (!symbol) return null;
+  let pct = Number(row.pctOfFloat ?? row.pct_of_circulating ?? row.pctCirc) || 0;
+  if (pct > 0 && pct <= 1 && row.pctCirc != null) pct *= 100;
+  const geckoId = String(row.geckoId || row.gecko_id || row.id || '').trim();
+  const allocs = Array.isArray(row.allocations) ? row.allocations : [];
+  const category = String(row.category || allocs[0]?.category || allocs[0]?.recipient || 'vesting').toLowerCase();
+  return {
+    id: String(row.id || `${geckoId || symbol}-${ts}`),
+    symbol,
+    name: String(row.name || row.project?.name || row.token || symbol),
+    logo: row.logo || '',
+    unlockTs: ts,
+    unlockUSD: usd,
+    totalSupplyUSD: Number(row.totalSupplyUSD) || (pct > 0 ? usd / (pct / 100) : 0),
+    pctOfFloat: pct,
+    category,
+    geckoId,
+  };
+};
 
-  const now = Math.floor(Date.now() / 1000);
-  const out: UnlockEvent[] = [];
+const fetchJson = async (url: string): Promise<any> => {
+  const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
+  const ct = r.headers.get('content-type') || '';
+  if (!r.ok || !ct.includes('application/json')) return null;
+  return r.json();
+};
 
-  for (const p of data) {
-    const events: any[] = p.events || [];
-    const tokenPrice: number = p.tokenPrice || 0;
-    const circulating: number = (p.circSupply || 0) * tokenPrice;
-    if (!tokenPrice) continue;
-
-    for (const e of events) {
-      const ts = Number(e.timestamp || 0);
-      if (ts <= now || ts > now + 365 * 86400) continue;
-      const tokensUnlocked = Number(e.noOfTokens || 0);
-      if (!tokensUnlocked) continue;
-      const usd = tokensUnlocked * tokenPrice;
-      if (usd < 200_000) continue;
-
-      out.push({
-        id: `${p.token || p.gecko_id || p.name}-${ts}`,
-        symbol: (p.token || p.symbol || '').toUpperCase(),
-        name: p.name || p.token || 'Unknown',
-        logo: p.tokenImage || p.logo || '',
-        unlockTs: ts,
-        unlockUSD: usd,
-        totalSupplyUSD: circulating,
-        pctOfFloat: circulating > 0 ? (usd / circulating) * 100 : 0,
-        category: (e.category || '').toLowerCase(),
-        defillamaSlug: p.gecko_id || p.token,
-      });
+const fetchFromBackend = async (): Promise<UnlockEvent[]> => {
+  const bases = buildRssBackendBasesFromEnv();
+  for (const raw of bases) {
+    if (raw.includes('c-back-seven.vercel.app')) continue;
+    try {
+      const json = await fetchJson(joinBackendPath(raw, '/api/tools/unlocks'));
+      if (json?.success && Array.isArray(json.data) && json.data.length) {
+        return json.data.map(normalizeRow).filter(Boolean) as UnlockEvent[];
+      }
+    } catch {
+      /* next host */
     }
   }
+  return [];
+};
 
+const fetchAlphaDirect = async (): Promise<UnlockEvent[]> => {
+  const out: UnlockEvent[] = [];
+  for (let page = 1; page <= 6; page += 1) {
+    const json = await fetchJson(
+      `https://alphagrowth.io/api/v1/token-unlocks?days_ahead=180&per_page=50&page=${page}`,
+    );
+    const rows = Array.isArray(json?.unlocks) ? json.unlocks : [];
+    rows.forEach((row: any) => {
+      if (row?.implausible) return;
+      const mapped = normalizeRow(row);
+      if (mapped) out.push(mapped);
+    });
+    const totalPages = Number(json?.total_pages) || page;
+    if (page >= totalPages || !rows.length) break;
+  }
+  return out;
+};
+
+const fetchTokenUnlocksOrg = async (): Promise<UnlockEvent[]> => {
+  const json = await fetchJson('https://tokenunlocks.org/api/unlocks.json');
+  const rows = Array.isArray(json?.events) ? json.events : [];
+  return rows.map(normalizeRow).filter(Boolean) as UnlockEvent[];
+};
+
+const fetchUnlocks = async (): Promise<UnlockEvent[]> => {
+  const fromApi = await fetchFromBackend();
+  if (fromApi.length) return fromApi.sort((a, b) => a.unlockTs - b.unlockTs);
+
+  const [alpha, org] = await Promise.allSettled([fetchAlphaDirect(), fetchTokenUnlocksOrg()]);
+  const seen = new Set<string>();
+  const out: UnlockEvent[] = [];
+  const push = (row: UnlockEvent) => {
+    const key = `${row.symbol}|${row.unlockTs}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(row);
+  };
+  if (alpha.status === 'fulfilled') alpha.value.forEach(push);
+  if (org.status === 'fulfilled') org.value.forEach(push);
   return out.sort((a, b) => a.unlockTs - b.unlockTs);
 };
 
@@ -153,7 +202,7 @@ const TokenUnlocksPage: React.FC = () => {
         <title>Token Unlocks — Crypto Unlock Schedule & Calendar | CoinsClarity</title>
         <meta
           name="description"
-          content="Token unlocks and token unlock schedule for 200+ coins. Live token unlock calendar with USD cliffs, % of float, and vesting dates. Free DefiLlama-powered alternative to TokenUnlocks."
+          content="Token unlocks and token unlock schedule for 200+ coins. Live token unlock calendar with USD cliffs, % of float, and vesting dates. Free token unlock calendar."
         />
         <meta
           name="keywords"
@@ -173,7 +222,7 @@ const TokenUnlocksPage: React.FC = () => {
             <h1 className="tool-title">Token Unlocks</h1>
             <p className="tool-tagline">
               Token unlocks and token unlock schedule for 200+ crypto projects, ranked by USD value and percent of
-              circulating supply. Live token unlock calendar from DefiLlama, refreshed every 5 minutes.
+              circulating supply. Live token unlock calendar, refreshed every 5 minutes.
             </p>
             <button className="tool-refresh" onClick={load} disabled={loading}>
               <RefreshCcw size={14} className={loading ? 'spin' : ''} /> {loading ? 'Updating…' : 'Refresh'}
@@ -270,8 +319,8 @@ const TokenUnlocksPage: React.FC = () => {
                             : <span className="ul-tok__placeholder">{e.symbol.slice(0, 2)}</span>}
                           <div>
                             <div className="ul-tok__sym">
-                              {e.defillamaSlug
-                                ? <Link to={`/coin/${e.defillamaSlug}`} style={{ color: 'inherit' }}>{e.symbol}</Link>
+                              {e.geckoId
+                                ? <Link to={`/coin/${e.geckoId}`} style={{ color: 'inherit' }}>{e.symbol}</Link>
                                 : e.symbol}
                             </div>
                             <div className="ul-tok__name">{e.name}</div>
@@ -294,7 +343,7 @@ const TokenUnlocksPage: React.FC = () => {
                             const email = window.prompt('Email for unlock alert (24h before cliff):');
                             if (!email) return;
                             const out = await createPriceAlert({
-                              coinId: e.defillamaSlug || e.symbol.toLowerCase(),
+                              coinId: e.geckoId || e.symbol.toLowerCase(),
                               symbol: e.symbol,
                               name: e.name,
                               target: e.unlockUSD,
@@ -319,8 +368,16 @@ const TokenUnlocksPage: React.FC = () => {
           )}
 
           <p className="ul-source">
-            Source: <a href="https://defillama.com/unlocks" target="_blank" rel="noopener noreferrer">DefiLlama Unlocks <ExternalLink size={11} /></a> ·
-            Cross-reference with the project's own vesting docs before trading.
+            Data:{' '}
+            <a href="https://alphagrowth.io/unlocks" target="_blank" rel="noopener noreferrer">
+              AlphaGrowth <ExternalLink size={11} />
+            </a>
+            {' · '}
+            <a href="https://tokenunlocks.org/" target="_blank" rel="noopener noreferrer">
+              TokenUnlocks.org <ExternalLink size={11} />
+            </a>
+            {' · '}
+            Cross-reference with the project&apos;s own vesting docs before trading.
           </p>
 
           <AdSenseSlot placement="tools-mid" size="in-article" lazy />
@@ -329,7 +386,7 @@ const TokenUnlocksPage: React.FC = () => {
           <section className="tool-prose">
             <h2>Token unlock calendar vs TokenUnlocks.app</h2>
             <p>
-              This token unlock schedule pulls the same DefiLlama emissions feed most trackers use. Filter by week, month,
+              This token unlock schedule lists upcoming cliffs with USD value and percent of float. Filter by week, month,
               or $10M+ cliffs. Search a ticker. No account. Use it as a token unlock calendar before a vest hits the tape.
             </p>
 
@@ -384,7 +441,7 @@ const TokenUnlocksPage: React.FC = () => {
 
             <h3>Limitations of this data</h3>
             <p>
-              This calendar surfaces scheduled, on-chain-verifiable unlocks tracked by DefiLlama. It does <strong>not</strong>{' '}
+              This calendar surfaces scheduled unlocks from public vesting feeds. It does <strong>not</strong>{' '}
               capture: (a) projects that release tokens via off-chain or multisig-controlled distributions outside a
               published vesting curve; (b) governance-decided emissions changes; (c) "stealth" unlocks that result from
               admin-controlled mint functions. For projects with non-transparent tokenomics, treat the absence of an entry
