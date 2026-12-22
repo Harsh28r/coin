@@ -27,6 +27,7 @@ import { buildRssBackendBases, defaultPublicBackend } from '../utils/rssBackendB
 import { postNewsletterSubscribe } from '../utils/newsletterSubscribe';
 import NewsArticleComments from './NewsArticleComments';
 import DeskAuthorCard from './DeskAuthorCard';
+import RelatedReading from './RelatedReading';
 import { getAuthorBySlug, resolveAuthorFromPost } from '../config/authors';
 import './NewsDetail.css';
 
@@ -1453,6 +1454,8 @@ const NewsDetail: React.FC = () => {
             </div>
           </article>
         </div>
+
+        <RelatedReading coins={impact.affectedCoins} />
       </div>
 
       {/* Mobile sticky bar */}

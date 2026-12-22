@@ -6,8 +6,9 @@ const {
 } = require('../lib/seo');
 
 /**
- * Programmatic + desk hubs only.
- * Blog posts live in sitemap-blog.xml — do not duplicate here (wastes crawl budget).
+ * Programmatic pages only (/prediction/:coin, /events/:kind).
+ * Desk hubs live in sitemap-static.xml and blog posts in sitemap-blog.xml —
+ * do not duplicate URLs across sitemaps (wastes crawl budget).
  * Name is historical; this is NOT a Google News NewsSitemap schema.
  */
 module.exports = async function handler(req, res) {
@@ -26,18 +27,6 @@ module.exports = async function handler(req, res) {
       );
     }
 
-    for (const path of [
-      '/daily-digest',
-      '/trending-desk',
-      '/live',
-      '/blog',
-      '/predictions',
-      '/in',
-      '/market-movers',
-    ]) {
-      urls.push(xmlUrl(`${SITE}${path}`, { lastmod: today, changefreq: 'daily', priority: '0.9' }));
-    }
-
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
     return res.status(200).send(xmlSitemap(urls));
@@ -45,9 +34,8 @@ module.exports = async function handler(req, res) {
     console.error('sitemap-news failed', err);
     const today = new Date().toISOString().slice(0, 10);
     const fallback = [
-      xmlUrl(`${SITE}/`, { lastmod: today, changefreq: 'daily', priority: '1.0' }),
-      xmlUrl(`${SITE}/blog`, { lastmod: today, changefreq: 'daily', priority: '0.9' }),
       xmlUrl(`${SITE}/predictions`, { lastmod: today, changefreq: 'daily', priority: '0.9' }),
+      xmlUrl(`${SITE}/events`, { lastmod: today, changefreq: 'daily', priority: '0.7' }),
     ];
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, s-maxage=300');

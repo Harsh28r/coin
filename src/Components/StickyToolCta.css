@@ -1,0 +1,48 @@
+.stc {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .stc {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    position: fixed;
+    left: 62px; /* clear of the Telegram FAB on the left */
+    right: 16px;
+    bottom: 16px;
+    z-index: 800;
+  }
+
+  /* Article pages have a full-width bottom action bar — sit above it. */
+  .stc--raised {
+    bottom: 78px;
+  }
+
+  .stc__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .stc__btn:active {
+    transform: scale(0.96);
+  }
+
+  .stc__btn--honeypot {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+  }
+
+  .stc__btn--p2p {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+  }
+}

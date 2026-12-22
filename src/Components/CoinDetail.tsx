@@ -26,6 +26,7 @@ import { coingeckoV3Url } from '../utils/coingeckoUrl';
 import { resolveCoinGeckoId } from '../utils/coinCatalog';
 import { fetchPosts } from '../services/api';
 import { getBlogUrl } from '../utils/blogUrl';
+import RelatedReading from './RelatedReading';
 import './CoinDetail.css';
 
 type Timeframe = '1D' | '7D' | '30D' | '1Y' | 'MAX';
@@ -989,6 +990,8 @@ const CoinDetail: React.FC = () => {
         </section>
 
         <AdSenseSlot placement="coin-btf" size="tools" lazy className="cd-ad-slot" />
+
+        <RelatedReading coins={[coin.symbol, coin.name]} heading={`More on ${coin.name || 'crypto'}`} />
       </div>
     </div>
   );

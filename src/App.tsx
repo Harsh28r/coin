@@ -18,6 +18,7 @@ import useAdSenseControl from './Components/AdSenseControl';
 import FloatingAIChat from './Components/FloatingAIChat';
 import NewsletterModal from './Components/NewsletterModal';
 import InstallAppBanner from './Components/InstallAppBanner';
+import StickyToolCta from './Components/StickyToolCta';
 
 // Route components — lazy loaded so each page ships in its own chunk
 const LandingPage = lazy(() => import('./pages/Landing'));
@@ -165,6 +166,7 @@ const SiteChrome: React.FC = () => {
       <ScrollProgress />
       <BackToTop />
       <FloatingAIChat />
+      <StickyToolCta />
       <NewsletterModal />
       <InstallAppBanner />
     </>

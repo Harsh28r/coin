@@ -1,0 +1,128 @@
+.rr {
+  margin: 2.5rem auto 0;
+  padding: 1.5rem 1.25rem;
+  max-width: 760px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+
+.rr__head {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: -0.01em;
+}
+
+.rr__group {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.rr__group:first-of-type {
+  margin-top: 0;
+}
+
+.rr__grid {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.rr__grid--tools {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.rr__grid--coins,
+.rr__grid--desks {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.rr__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.7);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.rr__card:hover {
+  border-color: rgba(249, 115, 22, 0.55);
+  background: rgba(249, 115, 22, 0.08);
+  transform: translateY(-1px);
+}
+
+.rr__card--tool {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fdba74;
+}
+
+.rr__card--tool svg {
+  flex-shrink: 0;
+}
+
+.rr__card--tool .rr__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.rr__card--tool .rr__sub {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-left: auto;
+  text-align: right;
+}
+
+.rr__card--coin .rr__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.rr__card--coin .rr__sub,
+.rr__card--desk .rr__sub {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.rr__card--desk {
+  color: #7dd3fc;
+}
+
+.rr__card--desk .rr__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+@media (max-width: 640px) {
+  .rr {
+    padding: 1rem 0.85rem;
+    margin-top: 1.75rem;
+  }
+
+  .rr__grid--tools {
+    grid-template-columns: 1fr;
+  }
+
+  .rr__grid--coins,
+  .rr__grid--desks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rr__card--tool .rr__sub {
+    display: none;
+  }
+}
