@@ -30,6 +30,16 @@ const getAuthToken = (): string | null => {
   return localStorage.getItem('authToken');
 };
 
+// Backend writes a "provisional" shell post when the LLM desk pass fails —
+// hide those stubs so readers never see placeholder copy.
+const PROVISIONAL_RE =
+  /provisional placeholders|refreshing the full|provisional framing|pending the next LLM desk pass/i;
+
+const isProvisionalPost = (p: BlogPost): boolean => {
+  const text = `${p.content || ''} ${p.excerpt || ''} ${(p as any).outlook?.methodology || ''}`;
+  return PROVISIONAL_RE.test(text);
+};
+
 export const BlogProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -62,8 +72,12 @@ export const BlogProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (!Array.isArray(data)) {
         throw new Error('Invalid data format received from API');
       }
-      
-      setPosts(data);
+
+      const clean = data.filter((p) => !isProvisionalPost(p));
+      if (clean.length !== data.length) {
+        console.log(`🚫 Filtered ${data.length - clean.length} provisional outlook stub(s)`);
+      }
+      setPosts(clean);
       setLastFetch(new Date());
       
       // Log successful fetch
