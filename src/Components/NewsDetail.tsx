@@ -221,13 +221,121 @@ const NewsDetail: React.FC = () => {
     return Math.max(1, Math.round(words / 200));
   };
 
+  // ── Jina reader — returns clean article markdown, survives bot-walled sources ──
+  const mdInline = (s: string): string =>
+    s
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // drop images (keeps text flow)
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+      .trim();
+
+  const extractViaJina = async (
+    articleUrl: string,
+  ): Promise<{ content: string; contentHtml: string } | null> => {
+    try {
+      const res = await fetch(`https://r.jina.ai/${articleUrl}`, {
+        signal: AbortSignal.timeout(25000),
+      });
+      if (!res.ok) return null;
+      const md = await res.text();
+      if (!md || md.length < 800) return null;
+
+      const marker = md.indexOf('Markdown Content:');
+      let body = marker >= 0 ? md.slice(marker + 'Markdown Content:'.length) : md;
+
+      // Article body starts at the first markdown H1 (the story headline) —
+      // skip that line since the page already renders the title as h1.
+      const h1 = body.search(/^#\s+/m);
+      if (h1 >= 0) {
+        const after = body.indexOf('\n', h1);
+        body = after >= 0 ? body.slice(after + 1) : '';
+      }
+
+      // Cut newsletter/footer junk that follows the story.
+      const cutRe =
+        /^#{1,4}\s.*(?:moving crypto|signing up|most read|read next|you might also|recommended|subscribe|newsletter|privacy policy|terms of|follow us|share this|about the author|methodology$)/im;
+      const cut = body.search(cutRe);
+      if (cut > 200) body = body.slice(0, cut);
+
+      const lines = body.split(/\r?\n/);
+      let htmlParts: string[] = [];
+      let para: string[] = [];
+      const flushPara = () => {
+        if (para.length) {
+          htmlParts.push(`<p>${mdInline(para.join(' '))}</p>`);
+          para = [];
+        }
+      };
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) {
+          flushPara();
+          continue;
+        }
+        const h = line.match(/^(#{1,4})\s+(.*)$/);
+        if (h) {
+          flushPara();
+          const lvl = Math.min(h[1].length + 1, 4); // # title → h2, ## → h3 …
+          htmlParts.push(`<h${lvl}>${mdInline(h[2])}</h${lvl}>`);
+          continue;
+        }
+        const img = line.match(/^!\[[^\]]*\]\((https?:\/\/[^)\s]+)[^)]*\)$/);
+        if (img) {
+          flushPara();
+          htmlParts.push(`<img src="${img[1]}" alt="" loading="lazy" />`);
+          continue;
+        }
+        if (/^([-*+]|\d+\.)\s+/.test(line)) {
+          flushPara();
+          htmlParts.push(`<p>${mdInline(line.replace(/^([-*+]|\d+\.)\s+/, '• '))}</p>`);
+          continue;
+        }
+        para.push(line);
+      }
+      flushPara();
+
+      // Trim boilerplate: byline/date/newsletter lines near the edges.
+      const junkLine = /^(the catalyst|newsletter|subscribe|sign up|read more|share this|you may also like|most read|recommended for you|follow us|privacy policy|terms (of|and)|all rights reserved)/i;
+      const bylineLine = /^(by\s+[A-Z]|editor|writer|.*\bmin read\b|.*\b\d{1,2}:\d{2}\s*(am|pm)\b.*\b(gmt|utc|est|ist)\b|.*\b(gmt|utc|est|ist)\b.*\d{1,2}:\d{2})/i;
+      const isJunkP = (part: string) => {
+        if (!/^<p>/.test(part)) return false;
+        const t = part.replace(/<[^>]+>/g, '').trim();
+        return junkLine.test(t) || bylineLine.test(t) || t.length === 0;
+      };
+      // Byline block sits right after the lede — drop junk <p>s among the first 8 parts.
+      for (let i = 0; i < Math.min(8, htmlParts.length); i++) {
+        if (isJunkP(htmlParts[i])) htmlParts[i] = '';
+      }
+      htmlParts = htmlParts.filter(Boolean);
+      while (htmlParts.length && isJunkP(htmlParts[htmlParts.length - 1])) htmlParts.pop();
+
+      const contentHtml = htmlParts.join('\n');
+      const text = contentHtml
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (text.length < 600) return null;
+      return { content: text, contentHtml };
+    } catch {
+      return null;
+    }
+  };
+
   // ── Client-side article extraction (CORS proxy) ─────────────────────────────
   const extractArticleClientSide = async (
     articleUrl: string,
   ): Promise<{ content: string; contentHtml: string } | null> => {
+    // Jina reader first — most reliable against bot-walled crypto sites.
+    const viaJina = await extractViaJina(articleUrl);
+    if (viaJina) return viaJina;
+
     const PROXIES = [
       (u: string) => `https://api.allorigins.win/get?url=${encodeURIComponent(u)}`,
       (u: string) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,
+      (u: string) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`,
+      (u: string) => `https://api.cors.lol/?url=${encodeURIComponent(u)}`,
     ];
     for (const makeProxy of PROXIES) {
       try {
