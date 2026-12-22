@@ -244,6 +244,7 @@ const NewsDetail: React.FC = () => {
       if (!res.ok) return null;
       const md = await res.text();
       if (!md || md.length < 800) return null;
+      if (/security checkpoint|just a moment|attention required|access denied|enable javascript/i.test(md.slice(0, 2000))) return null;
 
       const marker = md.indexOf('Markdown Content:');
       let body = marker >= 0 ? md.slice(marker + 'Markdown Content:'.length) : md;
