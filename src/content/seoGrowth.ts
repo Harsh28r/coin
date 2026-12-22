@@ -359,6 +359,62 @@ export const INDIA_GUIDES: IndiaGuide[] = [
       { to: '/tools/liquidation-calculator', label: 'Liq calculator' },
     ],
   },
+  {
+    slug: 'tokensniffer-alternative',
+    title: 'Tokensniffer Alternative — Free Honeypot Checker for BSC & ETH',
+    description:
+      'Looking for a Tokensniffer alternative? CoinsClarity offers a free honeypot checker for BSC and ETH contracts — paste, scan, share the score.',
+    eyebrow: 'India desk',
+    intro:
+      'TokenSniffer is popular for a reason, but it locks useful checks behind paid tiers and covers fewer chains than most traders need. Here is what to look for in an alternative — and a free option that does the core job.',
+    sections: [
+      {
+        h2: 'What a good honeypot checker must show',
+        body: [
+          'Can you buy but not sell? That is the classic honeypot. A real checker simulates a buy AND a sell against the contract before you approve it.',
+          'It should flag hidden mint functions, blacklist traps, fee-on-transfer tricks, and owner privileges that let the dev drain liquidity.',
+          'Speed matters — if a scan takes minutes, you will skip it on the next degen play. Aim for seconds.',
+        ],
+      },
+      {
+        h2: 'Where CoinsClarity scam-check fits',
+        body: [
+          'Paste any BSC or Ethereum contract address into the honeypot checker. You get a clear score plus the specific risks found — no signup, no wallet connection.',
+          'Share the result straight into Telegram so your group sees the verdict before someone apes in.',
+          'Pair it with the USDT/INR P2P board and gas tracker so execution (rate + fees) is covered in the same session.',
+        ],
+      },
+      {
+        h2: 'Beyond the honeypot check',
+        body: [
+          'A honeypot scan is step one. Also check liquidity depth, holder distribution, and whether the contract is verified on the explorer.',
+          'If the token is on Base or Polygon, confirm the same contract address — fake duplicates on other chains are common.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is the CoinsClarity honeypot checker really free?',
+        answer:
+          'Yes — paste a contract, get the score. No account needed. Results can be shared to Telegram groups.',
+      },
+      {
+        question: 'What chains does it support?',
+        answer:
+          'BSC and Ethereum mainnet contracts today, with L2 coverage expanding. Always double-check the contract address on the official explorer.',
+      },
+      {
+        question: 'Does a clean scan mean the token is safe?',
+        answer:
+          'No — it means no honeypot mechanics were detected. Rug pulls, liquidity pulls, and social engineering are separate risks.',
+      },
+    ],
+    ctaLinks: [
+      { to: '/tools/scam-check', label: 'Run the honeypot checker' },
+      { to: '/in/scam-check-guide', label: 'Scam-check guide' },
+      { to: '/tools/p2p', label: 'USDT/INR P2P rates' },
+    ],
+  },
 ];
 
 export function getIndiaGuide(slug: string): IndiaGuide | undefined {
