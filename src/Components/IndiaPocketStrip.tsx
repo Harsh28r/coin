@@ -41,9 +41,9 @@ const IndiaPocketStrip: React.FC = () => (
         week&apos;s unlocks. Free.
       </p>
       <p className="ips-tg">
-        Same numbers 3× a day on Telegram — no WhatsApp groups.
+        Get the same rates &amp; alerts 3× a day on Telegram — no WhatsApp groups.
         <a href="https://t.me/Coinsclarity_bot?start=p2p" target="_blank" rel="noreferrer">
-          Open bot
+          Open Telegram bot
         </a>
         <a href="https://t.me/coinsclarity" target="_blank" rel="noreferrer">
           Join @coinsclarity
