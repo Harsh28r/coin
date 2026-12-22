@@ -47,15 +47,27 @@
 .ips-tg a {
   font-weight: 700;
   font-size: 0.78rem;
-  color: #0b1220;
-  background: #38bdf8;
   text-decoration: none;
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
-.ips-tg a:hover {
-  background: #7dd3fc;
+.ips-tg a:first-of-type {
+  color: #fff;
+  background: #f97316;
+  box-shadow: 0 2px 10px rgba(249, 115, 22, 0.35);
+}
+.ips-tg a:first-of-type:hover {
+  background: #ea580c;
+  transform: translateY(-1px);
+}
+.ips-tg a:last-of-type {
+  color: #7dd3fc;
+  border: 1px solid rgba(125, 211, 252, 0.4);
+}
+.ips-tg a:last-of-type:hover {
+  background: rgba(125, 211, 252, 0.1);
+  border-color: rgba(125, 211, 252, 0.7);
   transform: translateY(-1px);
 }
 
