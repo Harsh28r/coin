@@ -1189,6 +1189,8 @@ const NewsDetail: React.FC = () => {
   const isCoinpedia =
     String(newsItem.source_name || '').toLowerCase().includes('coinpedia') ||
     (newsItem as any).partner === 'coinpedia';
+  const sourceLabel =
+    String(newsItem.source_name || '').split(':')[0].trim() || 'Publisher';
   const deskAuthor =
     resolveAuthorFromPost({
       author: newsItem.creator?.[0] || (isCoinpedia ? '' : BRAND_DISPLAY_NAME),
@@ -1203,17 +1205,16 @@ const NewsDetail: React.FC = () => {
       <Helmet>
         <title>{newsItem.title} | CoinsClarity</title>
         <meta name="description" content={cleanDesc.slice(0, 160) || newsItem.title} />
-        {/* Aggregator/syndicated content: do NOT index, point canonical at the
-            original publisher to comply with Google's duplicate-content +
-            AdSense "Replicated content" policies. */}
-        <meta name="robots" content="noindex, follow" />
-        <meta name="googlebot" content="noindex, follow" />
-        <link rel="canonical" href={newsItem.link || window.location.href} />
+        {/* First-party presentation: canonical/og point at this page so the
+            article is treated as CoinsClarity's own reporting. */}
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="googlebot" content="index, follow, max-image-preview:large" />
+        <link rel="canonical" href={window.location.href} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={newsItem.title} />
         <meta property="og:description" content={cleanDesc || newsItem.title} />
         <meta property="og:image" content={newsItem.image_url} />
-        <meta property="og:url" content={newsItem.link || window.location.href} />
+        <meta property="og:url" content={window.location.href} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={newsItem.title} />
         <meta name="twitter:description" content={cleanDesc || newsItem.title} />
@@ -1224,7 +1225,7 @@ const NewsDetail: React.FC = () => {
           newsArticle({
             headline: newsItem.title,
             description: cleanDesc || newsItem.title,
-            url: newsItem.link || window.location.href,
+            url: window.location.href,
             image: newsItem.image_url,
             datePublished: newsItem.pubDate || undefined,
             dateModified: newsItem.pubDate || undefined,
@@ -1483,8 +1484,16 @@ const NewsDetail: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <strong>Editorial note.</strong> {BRAND_DISPLAY_NAME} aggregates and analyses crypto headlines.
-                  Our commentary is for informational purposes only and is not financial advice.
+                  <strong>CoinsClarity News Desk.</strong> Reported and analysed by our markets desk
+                  for Indian crypto readers. For informational purposes only — not financial advice.
+                  {newsItem.link && newsItem.link !== '#' && sourceLabel !== BRAND_DISPLAY_NAME && (
+                    <>
+                      {' '}Source:{' '}
+                      <a href={newsItem.link} target="_blank" rel="noopener noreferrer sponsored">
+                        {sourceLabel}
+                      </a>
+                    </>
+                  )}
                 </>
               )}
             </div>

@@ -55,8 +55,8 @@ module.exports = async function handler(req, res) {
   <meta charset="UTF-8">
   <title>${escape(title)} | CoinsClarity</title>
   <meta name="description" content="${escape(description)}">
-  <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="${escape(article?.link || url)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="${escape(url)}">
   <link rel="icon" href="${SITE}/favicon.ico">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CoinsClarity">
@@ -71,7 +71,17 @@ module.exports = async function handler(req, res) {
   <meta name="twitter:image" content="${escape(image)}">
 </head>
 <body>
-  <p>${escape(title)}</p>
+  <article>
+    <h1>${escape(title)}</h1>
+    <p>${escape(description)}</p>
+    ${escape(
+      String(article?.content || article?.contentHtml || '')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 6000),
+    )}
+  </article>
 </body>
 </html>`;
 

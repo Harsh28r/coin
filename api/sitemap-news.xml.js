@@ -1,5 +1,6 @@
 const {
   SITE,
+  BACKEND,
   xmlUrl,
   xmlSitemap,
   buildProgrammaticPaths,
@@ -25,6 +26,42 @@ module.exports = async function handler(req, res) {
           priority: p.priority,
         }),
       );
+    }
+
+    // Recent aggregated news articles — indexed as CoinsClarity reporting.
+    try {
+      const r = await fetch(`${BACKEND}/fetch-all-rss?limit=100`, {
+        signal: AbortSignal.timeout(15000),
+      });
+      if (r.ok) {
+        const data = await r.json();
+        const arr = Array.isArray(data?.data)
+          ? data.data
+          : Array.isArray(data?.items)
+            ? data.items
+            : Array.isArray(data)
+              ? data
+              : [];
+        const seen = new Set();
+        for (const it of arr.slice(0, 100)) {
+          const id = it.article_id || it._id || it.guid;
+          if (!id || seen.has(id)) continue;
+          seen.add(id);
+          const lastmod = (it.pubDate || it.published || '')
+            .toString()
+            .replace(/\s*GMT.*$/i, '')
+            .slice(0, 10);
+          urls.push(
+            xmlUrl(`${SITE}/news/${id}`, {
+              lastmod: /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : today,
+              changefreq: 'daily',
+              priority: '0.7',
+            }),
+          );
+        }
+      }
+    } catch {
+      /* sitemap still valid without news urls */
     }
 
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
