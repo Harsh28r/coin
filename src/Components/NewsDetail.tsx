@@ -234,7 +234,11 @@ const NewsDetail: React.FC = () => {
     articleUrl: string,
   ): Promise<{ content: string; contentHtml: string } | null> => {
     try {
+      const jinaHeaders: Record<string, string> = {};
+      const jinaKey = process.env.REACT_APP_JINA_API_KEY;
+      if (jinaKey) jinaHeaders.Authorization = `Bearer ${jinaKey}`;
       const res = await fetch(`https://r.jina.ai/${articleUrl}`, {
+        headers: jinaHeaders,
         signal: AbortSignal.timeout(25000),
       });
       if (!res.ok) return null;
@@ -1427,6 +1431,22 @@ const NewsDetail: React.FC = () => {
                     </div>
                   )}
                 </>
+              );
+            })()}
+
+            {(() => {
+              const bodyHtml =
+                newsItem.contentHtml || newsItem.fullContent || newsItem.content || newsItem.description || '';
+              if (!looksLikeTruncatedExcerpt(stripFeedPreamble(bodyHtml))) return null;
+              if (!newsItem.link || newsItem.link === '#') return null;
+              const srcName = String(newsItem.source_name || 'the publisher').replace(/\s*[:\-–—|].*$/, '');
+              return (
+                <p className="ns-readmore">
+                  This is a shortened excerpt — the full story continues on {srcName}.{' '}
+                  <a href={newsItem.link} target="_blank" rel="noopener noreferrer sponsored">
+                    Read the full article ↗
+                  </a>
+                </p>
               );
             })()}
 

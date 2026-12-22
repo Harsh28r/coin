@@ -387,6 +387,26 @@
   font-style: italic;
 }
 
+.ns-readmore {
+  margin: 24px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border, #e7e3dc);
+  border-radius: 10px;
+  background: var(--surface-2, #faf8f4);
+  font-size: 14px;
+  color: var(--text-muted, #737373);
+}
+
+.ns-readmore a {
+  color: var(--accent, #ea580c);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ns-readmore a:hover {
+  text-decoration: underline;
+}
+
 /* ── Tags ──────────────────────────────────────────────────── */
 .ns-tags {
   display: flex;
