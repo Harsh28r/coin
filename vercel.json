@@ -67,6 +67,8 @@
     { "source": "/tools/liquidation-calculator", "destination": "/api/today-page?kind=calc&slug=liquidation-calculator" },
     { "source": "/tools/crypto-tax-calculator", "destination": "/api/today-page?kind=calc&slug=crypto-tax-calculator" },
     { "source": "/blog/:id", "destination": "/api/blog/:id" },
+    { "source": "/events", "destination": "/api/today-page?kind=events&slug=" },
+    { "source": "/events/:kind", "destination": "/api/today-page?kind=events&slug=:kind" },
     { "source": "/predictions", "destination": "/api/today-page?kind=predictions" },
     { "source": "/prediction/:id", "destination": "/api/prediction/:id" },
     { "source": "/news/:id", "destination": "/api/news/:id" },

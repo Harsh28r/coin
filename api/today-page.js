@@ -11,6 +11,7 @@ const {
   buildP2pCrawlerHtml,
   buildCompareCrawlerHtml,
   buildPredictionsCrawlerHtml,
+  buildEventsCrawlerHtml,
 } = require('../lib/seoGrowthCrawler');
 
 /** Multi-route crawler HTML — keep as ONE serverless fn (Hobby hates new api/*.js). */
@@ -51,6 +52,9 @@ module.exports = async function handler(req, res) {
       if (!html) return res.status(404).send('Not found');
     } else if (kind === 'predictions') {
       html = buildPredictionsCrawlerHtml();
+    } else if (kind === 'events') {
+      html = buildEventsCrawlerHtml(slug);
+      if (!html) return res.status(404).send('Not found');
     } else {
       if (!coinId) return res.status(400).send('coinId required');
       html = await buildWhyCoinCrawlerHtml(String(coinId), direction);
